@@ -3,7 +3,7 @@ import { jetbrainsMono } from '@gitroom/frontend/fonts/jetbrains-mono/jetbrains.
 
 export const BrandPanelComponent = () => {
   return (
-    <div className="flex-1 min-w-0 hidden lg:flex flex-col justify-end gap-[56px] p-[64px] border-s border-newBgLineColor">
+    <div className="flex-1 min-w-0 hidden lg:flex flex-col justify-center gap-[56px] p-[64px] border-s border-newBgLineColor">
       {/* sized in em, so the wordmark scales as one piece with the panel */}
       <div
         dir="ltr"
