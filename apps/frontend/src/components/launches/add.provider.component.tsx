@@ -453,7 +453,7 @@ const ChromeExtensionWarning: FC<{
           {t('chrome_extension_warning_cookies', 'We will store your cookies securely to facilitate the connection.')}
         </li>
         <li>
-          {t('chrome_extension_warning_liability', 'Postiz does not take responsibility for any issues arising or account termination due to the use of this method.')}
+          {t('chrome_extension_warning_liability', 'Nowhen Archive does not take responsibility for any issues arising or account termination due to the use of this method.')}
         </li>
       </ul>
       <div className="flex gap-[10px] mt-[8px]">
