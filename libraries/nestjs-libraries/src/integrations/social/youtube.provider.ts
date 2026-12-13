@@ -314,6 +314,13 @@ export class YoutubeProvider extends SocialAbstract implements SocialProvider {
     };
   }
 
+  isConfigured() {
+    return (
+      !!process.env.YOUTUBE_CLIENT_ID &&
+      !!process.env.YOUTUBE_CLIENT_SECRET
+    );
+  }
+
   async generateAuthUrl() {
     const state = makeSecureId(7);
     const { client } = clientAndYoutube();

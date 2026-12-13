@@ -63,6 +63,10 @@ export class SlackProvider extends SocialAbstract implements SocialProvider {
       username: '',
     };
   }
+  isConfigured() {
+    return !!process.env.SLACK_ID && !!process.env.SLACK_SECRET;
+  }
+
   async generateAuthUrl() {
     const state = makeSecureId(6);
 

@@ -340,6 +340,10 @@ export class TiktokProvider extends SocialAbstract implements SocialProvider {
     };
   }
 
+  isConfigured() {
+    return !!process.env.TIKTOK_CLIENT_ID && !!process.env.TIKTOK_CLIENT_SECRET;
+  }
+
   async generateAuthUrl() {
     const state = makeSecureId(16);
 

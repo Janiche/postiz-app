@@ -80,6 +80,10 @@ export class MeweProvider extends SocialAbstract implements SocialProvider {
     };
   }
 
+  isConfigured() {
+    return !!process.env.MEWE_APP_ID && !!process.env.MEWE_API_KEY;
+  }
+
   async generateAuthUrl() {
     const state = makeSecureId(6);
     return {

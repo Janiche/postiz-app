@@ -3,6 +3,7 @@
 import { FC, useCallback, useEffect, useState } from 'react';
 import { AddProviderComponent } from '@gitroom/frontend/components/launches/add.provider.component';
 import { useFetch } from '@gitroom/helpers/utils/custom.fetch';
+import { Toaster } from '@gitroom/react/toaster/toaster';
 
 export const MobileIntegration: FC = () => {
   const [integrations, setIntegrations] = useState(null as any);
@@ -21,11 +22,14 @@ export const MobileIntegration: FC = () => {
   }
 
   return (
-    <AddProviderComponent
-      isMobile={true}
-      invite={false}
-      update={() => {}}
-      {...integrations}
-    />
+    <>
+      <Toaster />
+      <AddProviderComponent
+        isMobile={true}
+        invite={false}
+        update={() => {}}
+        {...integrations}
+      />
+    </>
   );
 };

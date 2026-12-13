@@ -1632,5 +1632,7 @@
   "bot_token": "Token del bot",
   "app_fid": "FID de la app",
   "app_mnemonic": "Frase de recuperación de la app",
-  "bot_name": "Nombre del bot"
+  "bot_name": "Nombre del bot",
+  "network_keys_missing": "Falta la clave",
+  "network_keys_missing_message": "Esta red necesita sus claves primero, mira en Configuración > API"
 }

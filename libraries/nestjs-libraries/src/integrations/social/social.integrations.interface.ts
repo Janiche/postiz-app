@@ -237,6 +237,9 @@ export interface SocialProvider
   ): Promise<PendingCheckResponse>;
   isWeb3?: boolean;
   isChromeExtension?: boolean;
+  // false while the keys of the app it connects with are missing. Without it,
+  // the provider needs none
+  isConfigured?: () => boolean;
   extensionCookies?: { name: string; domain: string }[];
   editor: 'none' | 'normal' | 'markdown' | 'html';
   inlineImages?: (settings?: any) => boolean;

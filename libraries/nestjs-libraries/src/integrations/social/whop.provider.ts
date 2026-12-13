@@ -103,6 +103,10 @@ export class WhopProvider extends SocialAbstract implements SocialProvider {
     };
   }
 
+  isConfigured() {
+    return !!process.env.WHOP_CLIENT_ID;
+  }
+
   async generateAuthUrl() {
     const state = makeSecureId(6);
     const codeVerifier = randomBytes(32).toString('base64url');

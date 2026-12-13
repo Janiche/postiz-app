@@ -184,6 +184,13 @@ export class LinkedinProvider extends SocialAbstract implements SocialProvider {
     };
   }
 
+  isConfigured() {
+    return (
+      !!process.env.LINKEDIN_CLIENT_ID &&
+      !!process.env.LINKEDIN_CLIENT_SECRET
+    );
+  }
+
   async generateAuthUrl() {
     const state = makeSecureId(6);
     const codeVerifier = makeSecureId(30);

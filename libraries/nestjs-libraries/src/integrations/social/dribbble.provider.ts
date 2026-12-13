@@ -109,6 +109,13 @@ export class DribbbleProvider extends SocialAbstract implements SocialProvider {
     );
   }
 
+  isConfigured() {
+    return (
+      !!process.env.DRIBBBLE_CLIENT_ID &&
+      !!process.env.DRIBBBLE_CLIENT_SECRET
+    );
+  }
+
   async generateAuthUrl() {
     const state = makeSecureId(6);
     return {

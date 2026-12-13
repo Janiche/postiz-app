@@ -163,6 +163,16 @@ export class GmbProvider extends SocialAbstract implements SocialProvider {
     };
   }
 
+  isConfigured() {
+    return (
+      !!(process.env.GOOGLE_GMB_CLIENT_ID || process.env.YOUTUBE_CLIENT_ID) &&
+      !!(
+        process.env.GOOGLE_GMB_CLIENT_SECRET ||
+        process.env.YOUTUBE_CLIENT_SECRET
+      )
+    );
+  }
+
   async generateAuthUrl() {
     const state = makeSecureId(7);
     const { client } = clientAndGmb();

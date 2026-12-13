@@ -125,6 +125,10 @@ export class ThreadsProvider extends SocialAbstract implements SocialProvider {
     };
   }
 
+  isConfigured() {
+    return !!process.env.THREADS_APP_ID && !!process.env.THREADS_APP_SECRET;
+  }
+
   async generateAuthUrl() {
     const state = makeSecureId(6);
     return {

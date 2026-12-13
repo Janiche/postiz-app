@@ -139,6 +139,7 @@ export class IntegrationManager {
             isExternal: !!p.externalUrl,
             isWeb3: !!p.isWeb3,
             isChromeExtension: !!p.isChromeExtension,
+            missingKeys: p.isConfigured?.() === false,
             analyticsDays: p.analyticsDays?.() || [],
             ...(p.extensionCookies
               ? { extensionCookies: p.extensionCookies }

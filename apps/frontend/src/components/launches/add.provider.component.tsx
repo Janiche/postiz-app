@@ -18,8 +18,9 @@ import { web3List } from '@gitroom/frontend/components/launches/web3/web3.list';
 import { useT } from '@gitroom/react/translation/get.transation.service.client';
 import clsx from 'clsx';
 import { PlatformIcon } from '@gitroom/frontend/components/ui/platform.icon.component';
+import { useUser } from '@gitroom/frontend/components/layout/user.context';
 import copy from 'copy-to-clipboard';
-import { capitalize } from 'lodash';
+import { capitalize, sortBy } from 'lodash';
 const resolver = classValidatorResolver(ApiKeyDto);
 
 export const useAddProvider = (update?: () => void, invite?: boolean) => {
@@ -490,6 +491,7 @@ export const AddProviderComponent: FC<{
     isExternal: boolean;
     isWeb3: boolean;
     isChromeExtension?: boolean;
+    missingKeys?: boolean;
     extensionCookies?: Array<{
       name: string;
       domain: string;
@@ -517,6 +519,7 @@ export const AddProviderComponent: FC<{
   const router = useRouter();
   const fetch = useFetch();
   const modal = useModals();
+  const user = useUser();
   const getSocialLink = useCallback(
     (
         invite: boolean,
@@ -706,6 +709,23 @@ export const AddProviderComponent: FC<{
 
   const t = useT();
 
+  // the app has no keys for this network yet: they are set in the settings
+  const openKeys = useCallback(() => {
+    toaster.show(
+      t(
+        'network_keys_missing_message',
+        'This network needs its keys first, see Settings > API'
+      ),
+      'warning'
+    );
+    // members can't open the keys in the settings
+    if (isMobile || user?.role === 'USER') {
+      return;
+    }
+    modal.closeAll();
+    router.push('/settings?tab=api');
+  }, [isMobile, modal, router, toaster, t, user]);
+
   return (
     <div className="w-full flex flex-col gap-[20px] rounded-[4px] relative]">
       <div className="flex flex-col">
@@ -717,7 +737,7 @@ export const AddProviderComponent: FC<{
             isMobile ? {} : onboarding ? 'grid-cols-9' : 'grid-cols-5'
           )}
         >
-          {social
+          {sortBy(social, (item) => !!item.missingKeys)
             .filter((item) => {
               if (!props.invite) {
                 return true;
@@ -733,14 +753,18 @@ export const AddProviderComponent: FC<{
             .map((item) => (
               <div
                 key={item.identifier}
-                onClick={getSocialLink(
-                  props.invite,
-                  item.identifier,
-                  item.isExternal,
-                  item.isWeb3,
-                  item.isChromeExtension,
-                  item.customFields
-                )}
+                onClick={
+                  item.missingKeys
+                    ? openKeys
+                    : getSocialLink(
+                        props.invite,
+                        item.identifier,
+                        item.isExternal,
+                        item.isWeb3,
+                        item.isChromeExtension,
+                        item.customFields
+                      )
+                }
                 {...(!!item.toolTip
                   ? {
                       'data-tooltip-id': 'tooltip',
@@ -758,8 +782,10 @@ export const AddProviderComponent: FC<{
                   <PlatformIcon
                     identifier={item.identifier}
                     size={32}
+                    inactive={item.missingKeys}
                     iconClassName={clsx(
                       'w-[32px] h-[32px]',
+                      item.missingKeys && 'opacity-40 grayscale',
                       item.identifier !== 'google_my_business' && 'rounded-full'
                     )}
                   />
@@ -767,10 +793,16 @@ export const AddProviderComponent: FC<{
                 <div
                   className={clsx(
                     isMobile ? '' : 'whitespace-pre-wrap',
+                    item.missingKeys && 'text-newTextColor/40',
                     'text-center'
                   )}
                 >
                   {item.name}
+                  {item.missingKeys && (
+                    <div className="text-[11px]">
+                      {t('network_keys_missing', 'Missing key')}
+                    </div>
+                  )}
                   {!!item.toolTip && !isMobile && (
                     <svg
                       width="15"

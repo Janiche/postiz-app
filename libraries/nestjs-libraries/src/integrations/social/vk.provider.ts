@@ -79,6 +79,10 @@ export class VkProvider extends SocialAbstract implements SocialProvider {
     };
   }
 
+  isConfigured() {
+    return !!process.env.VK_ID;
+  }
+
   async generateAuthUrl() {
     const state = makeSecureId(32);
     const codeVerifier = randomBytes(64).toString('base64url');
