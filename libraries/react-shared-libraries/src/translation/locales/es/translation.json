@@ -1619,5 +1619,18 @@
   "label_15_hours": "15 horas",
   "label_24_hours": "24 horas",
   "label_subscribers_count": "suscriptores",
-  "external_post_read_only": "Esta publicación está en {{source}}. Aquí solo puedes verla; los cambios se hacen allá."
+  "external_post_read_only": "Esta publicación está en {{source}}. Aquí solo puedes verla; los cambios se hacen allá.",
+  "api": "API",
+  "network": "Red",
+  "network_keys": "Claves de las redes",
+  "network_keys_description": "Las claves de tu propia app en cada red. Se ponen una vez; después las cuentas se agregan desde el calendario.",
+  "network_keys_hint": "Crea una app en {{portal}} y pega aquí sus claves.",
+  "network_return_address": "Dirección de retorno (pégala en la app de la red)",
+  "network_keys_coming_soon": "Próximamente: por ahora las claves van en el archivo .env.",
+  "network_keys_not_needed": "{{network}} no necesita claves aquí: pide lo necesario al agregar el canal.",
+  "api_secret": "Secreto de API",
+  "bot_token": "Token del bot",
+  "app_fid": "FID de la app",
+  "app_mnemonic": "Frase de recuperación de la app",
+  "bot_name": "Nombre del bot"
 }
