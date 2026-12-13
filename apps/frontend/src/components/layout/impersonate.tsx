@@ -1422,7 +1422,7 @@ const SwitchUser = () => {
         t(
           'switch_user_confirm',
           `This will replace the current account's login with ${selected.email}. All data and the subscription stay with the account — only the login changes, and the new login gains its full access. Switch back to revert.`,
-          { email: selected.email }
+          { email: selected.email, interpolation: { escapeValue: false } }
         ),
         t('yes_switch', 'Yes, switch'),
         t('switch_user_title', 'Switch User?'),

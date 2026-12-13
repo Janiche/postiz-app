@@ -406,7 +406,7 @@ export const ContinueIntegration: FC<{
               t(
                 'channel_connected_description',
                 `Your ${providerDisplayName} channel has been successfully connected. You can close this window now.`,
-                { provider: providerDisplayName }
+                { provider: providerDisplayName, interpolation: { escapeValue: false } }
               )}
           </div>
         </div>
@@ -474,7 +474,7 @@ export const ContinueIntegration: FC<{
                   : t(
                       'select_the_page_or_account',
                       `Select the ${providerDisplayName} page or account you want to connect.`,
-                      { provider: providerDisplayName }
+                      { provider: providerDisplayName, interpolation: { escapeValue: false } }
                     )}
               </p>
             </div>

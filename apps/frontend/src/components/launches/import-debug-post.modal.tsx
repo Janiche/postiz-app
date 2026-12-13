@@ -207,7 +207,7 @@ export const ImportDebugPostModal: FC<{ close: () => void }> = ({ close }) => {
                 {t(
                   'no_matching_integrations',
                   `No ${parsed._debug.providerIdentifier} integrations found. Add one first.`,
-                  { provider: parsed._debug.providerIdentifier }
+                  { provider: parsed._debug.providerIdentifier, interpolation: { escapeValue: false } }
                 )}
               </div>
             ) : (
