@@ -13,6 +13,15 @@ export interface ThirdPartyParams {
   description: string;
   // where a connected integration shows up in the post editor
   position?: 'media' | 'media-library' | 'webhook';
+  // what the service charges, shown on its card: 'limited' is free up to a limit
+  plan?: 'free' | 'limited' | 'credits';
+  planDetails?: string;
+  // the page where the key is created
+  guide?: string;
+  // only one key per organization: adding it again replaces the old one
+  singleKey?: boolean;
+  // for a service that needs more than one value: the API key is then a JSON
+  // with one value per field name
   fields: {
     name: string;
     description: string;
@@ -24,6 +33,16 @@ export interface ThirdPartyParams {
   // with an API key: the list opens this link. undefined hides it
   installUrl?: () => string | undefined;
 }
+
+// The values of a service with fields. Empty when it isn't a JSON, as the error
+// of JSON.parse would carry part of the key
+export const parseFields = (apiKey: string): Record<string, string> => {
+  try {
+    return JSON.parse(apiKey) || {};
+  } catch (err) {
+    return {};
+  }
+};
 
 export function ThirdParty(params: ThirdPartyParams) {
   return function (target: any) {

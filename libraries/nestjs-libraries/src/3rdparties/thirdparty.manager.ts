@@ -21,6 +21,10 @@ export class ThirdPartyManager {
         title: p.title,
         description: p.description,
         fields: p.fields || [],
+        plan: p.plan,
+        planDetails: p.planDetails,
+        guide: p.guide,
+        singleKey: !!p.singleKey,
         installUrl: p.installUrl?.(),
       }));
   }
