@@ -51,6 +51,7 @@ import {
 import { extend } from 'dayjs';
 import { isUSCitizen } from './helpers/isuscitizen.utils';
 import { StatisticsModal } from '@gitroom/frontend/components/launches/statistics';
+import { ExternalPostItem } from '@gitroom/frontend/components/launches/external.post';
 import { MissingReleaseModal } from '@gitroom/frontend/components/launches/missing-release.modal';
 import { useT } from '@gitroom/react/translation/get.transation.service.client';
 import i18next from 'i18next';
@@ -412,14 +413,18 @@ const slotDate = (startDate: string, time: number) =>
 const DaySlotColumn: FC<{ option: any[]; startDate: string }> = memo(
   ({ option, startDate }) => {
     const calendar = useCalendar();
+    const slotIntegrations = uniqBy(
+      option.flatMap((p) => p.integration),
+      (p) => p.id
+    );
     return (
       <CalendarContext.Provider
         value={{
           ...calendar,
-          integrations: uniqBy(
-            option.flatMap((p) => p.integration),
-            (p) => p.id
-          ),
+          // a slot with only external posts has no channel of its own
+          integrations: slotIntegrations.length
+            ? slotIntegrations
+            : calendar.integrations,
         }}
       >
         <CalendarColumn getDate={slotDate(startDate, option[0].time)} />
@@ -735,25 +740,34 @@ export const ListView = () => {
               {newDayjs(dateKey).format(isUSCitizen() ? 'dddd, MMMM D, YYYY' : 'dddd, D MMMM YYYY')}
             </div>
             <div className="flex flex-col gap-[10px] mb-[20px] px-[10px]">
-              {datePosts.map((post) => (
-                <CalendarItem
-                  key={post.id}
-                  display="day"
-                  isBeforeNow={false}
-                  date={fromUtc(post.publishDate)}
-                  state={post.state}
-                  statistics={openStatistics(post.id)}
-                  missingRelease={openMissingRelease(post.id)}
-                  openPost={openPost(post)}
-                  editPost={editPost(post, false)}
-                  duplicatePost={editPost(post, true)}
-                  copyDebugJson={user?.isSuperAdmin ? copyDebugJson(post) : undefined}
-                  post={post}
-                  integrations={integrations}
-                  deletePost={deletePost(post)}
-                  showTime={true}
-                />
-              ))}
+              {datePosts.map((post) =>
+                post.external ? (
+                  <ExternalPostItem
+                    key={post.id}
+                    display="day"
+                    post={post}
+                    showTime={true}
+                  />
+                ) : (
+                  <CalendarItem
+                    key={post.id}
+                    display="day"
+                    isBeforeNow={false}
+                    date={fromUtc(post.publishDate)}
+                    state={post.state}
+                    statistics={openStatistics(post.id)}
+                    missingRelease={openMissingRelease(post.id)}
+                    openPost={openPost(post)}
+                    editPost={editPost(post, false)}
+                    duplicatePost={editPost(post, true)}
+                    copyDebugJson={user?.isSuperAdmin ? copyDebugJson(post) : undefined}
+                    post={post}
+                    integrations={integrations}
+                    deletePost={deletePost(post)}
+                    showTime={true}
+                  />
+                )
+              )}
             </div>
           </Fragment>
         ))}
@@ -1077,21 +1091,28 @@ export const CalendarColumn: FC<{
                   display === 'month' && 'mobile:p-0'
                 )}
               >
-                <CalendarItem
-                  display={display as 'day' | 'week' | 'month'}
-                  isBeforeNow={isBeforeNow}
-                  date={getDate}
-                  state={post.state}
-                  statistics={openStatistics(post.id)}
-                  missingRelease={openMissingRelease(post.id)}
-                  openPost={openPost(post)}
-                  editPost={editPost(post, false)}
-                  duplicatePost={editPost(post, true)}
-                  copyDebugJson={user?.isSuperAdmin ? copyDebugJson(post) : undefined}
-                  post={post}
-                  integrations={integrations}
-                  deletePost={deletePost(post)}
-                />
+                {post.external ? (
+                  <ExternalPostItem
+                    display={display as 'day' | 'week' | 'month'}
+                    post={post}
+                  />
+                ) : (
+                  <CalendarItem
+                    display={display as 'day' | 'week' | 'month'}
+                    isBeforeNow={isBeforeNow}
+                    date={getDate}
+                    state={post.state}
+                    statistics={openStatistics(post.id)}
+                    missingRelease={openMissingRelease(post.id)}
+                    openPost={openPost(post)}
+                    editPost={editPost(post, false)}
+                    duplicatePost={editPost(post, true)}
+                    copyDebugJson={user?.isSuperAdmin ? copyDebugJson(post) : undefined}
+                    post={post}
+                    integrations={integrations}
+                    deletePost={deletePost(post)}
+                  />
+                )}
               </div>
             </div>
           ))}
