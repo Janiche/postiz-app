@@ -32,7 +32,7 @@ export const FarcasterProvider = () => {
   return (
     <div
       onClick={open}
-      className={`cursor-pointer bg-white h-[52px] flex-1 rounded-[10px] flex justify-center items-center text-[#0E0E0E] gap-[5px]`}
+      className={`cursor-pointer flex-1 h-[48px] flex justify-center items-center text-[15px] font-[700] text-newTextColor gap-[10px] border border-newTextColor hover:bg-boxHover transition-colors`}
     >
     <svg
       xmlns="http://www.w3.org/2000/svg"

@@ -4,6 +4,7 @@ import { Register } from '@gitroom/frontend/components/auth/register';
 import { Metadata } from 'next';
 import { isGeneralServerSide } from '@gitroom/helpers/utils/is.general.server.side';
 import Link from 'next/link';
+import { Button } from '@gitroom/react/form/button';
 import { getT } from '@gitroom/react/translation/get.translation.service.backend';
 import { LoginWithOidc } from '@gitroom/frontend/components/auth/login.with.oidc';
 export const metadata: Metadata = {
@@ -18,18 +19,20 @@ export default async function Auth(params: {searchParams: Promise<{provider: str
     ).register;
     if (!canRegister && !(await params?.searchParams)?.provider) {
       return (
-        <>
+        <div className="flex flex-col flex-1">
           <LoginWithOidc />
-          <div className="text-center">
+          <h1 className="text-[40px] leading-[44px] font-[700] text-start mb-[32px]">
             {t('registration_is_disabled', 'Registration is disabled')}
-            <br />
-            <Link className="underline hover:font-bold" href="/auth/login">
-              {t('login_instead', 'Login instead')}
-            </Link>
-          </div>
-        </>
+          </h1>
+          <Link href="/auth/login">
+            <Button className="w-full !h-[48px] font-[700]">
+              {t('login_instead', 'Sign in')}
+            </Button>
+          </Link>
+        </div>
       );
     }
+    return <Register showLogin={!canRegister} />;
   }
-  return <Register />;
+  return <Register showLogin={true} />;
 }

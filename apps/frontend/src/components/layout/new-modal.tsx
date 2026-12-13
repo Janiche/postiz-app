@@ -362,7 +362,7 @@ export const DecisionModal: FC<{
       <div className="max-w-[600px]">{description}</div>
       <div className="flex gap-[12px] mt-[16px]">
         <Button
-          className={destructive ? '!bg-red-800' : undefined}
+          className={destructive ? '!bg-red-800 !text-white' : undefined}
           onClick={() => {
             resolution(true);
             closeCurrent();

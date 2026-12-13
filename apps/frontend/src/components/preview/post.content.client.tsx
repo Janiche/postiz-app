@@ -22,18 +22,18 @@ interface HighlightRange {
   end: number;
 }
 
-// The btnPrimary token has no alpha channel, so the tints are mixed in CSS.
+// The tints are mixed in CSS.
 const MARK_CLASS = [
-  'bg-[color-mix(in_srgb,var(--new-btn-primary)_25%,transparent)]',
-  'bg-[color-mix(in_srgb,var(--new-btn-primary)_45%,transparent)]',
-  'bg-[color-mix(in_srgb,var(--new-btn-primary)_65%,transparent)]',
+  'bg-[color-mix(in_srgb,rgb(var(--new-accent))_25%,transparent)]',
+  'bg-[color-mix(in_srgb,rgb(var(--new-accent))_45%,transparent)]',
+  'bg-[color-mix(in_srgb,rgb(var(--new-accent))_65%,transparent)]',
 ];
 
 const markClassName = (count: number, pending: boolean) =>
   clsx(
     'text-inherit rounded-[2px]',
     pending
-      ? 'bg-[color-mix(in_srgb,var(--new-btn-primary)_40%,transparent)] underline decoration-btnPrimary decoration-2'
+      ? 'bg-[color-mix(in_srgb,rgb(var(--new-accent))_40%,transparent)] underline decoration-newAccent decoration-2'
       : [MARK_CLASS[Math.min(count, MARK_CLASS.length) - 1], 'cursor-pointer']
   );
 
@@ -191,7 +191,7 @@ export const PostContentClient: FC<{ postId: string; html: string }> = ({
           ids.includes(hoveredThread!) || ids.includes(activeThread?.id!)
         );
         mark.classList.toggle(
-          'ring-btnPrimary',
+          'ring-newAccent',
           ids.includes(hoveredThread!) || ids.includes(activeThread?.id!)
         );
       });
@@ -337,7 +337,7 @@ export const PostContentClient: FC<{ postId: string; html: string }> = ({
             strokeWidth={2}
             strokeLinecap="round"
             strokeLinejoin="round"
-            className="text-btnPrimary"
+            className="text-newAccent"
           >
             <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
           </svg>
@@ -352,7 +352,7 @@ export const PostContentClient: FC<{ postId: string; html: string }> = ({
           onMouseDown={(e) => e.preventDefault()}
           onClick={startComment}
           style={{ top: selection.top, left: selection.left }}
-          className="absolute z-[10] bg-btnPrimary text-white text-[12px] font-[500] rounded-[6px] px-[10px] h-[28px] flex items-center gap-[6px] shadow-lg"
+          className="absolute z-[10] bg-btnPrimary text-btnPrimaryText text-[12px] font-[500] rounded-[6px] px-[10px] h-[28px] flex items-center gap-[6px] shadow-lg"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"

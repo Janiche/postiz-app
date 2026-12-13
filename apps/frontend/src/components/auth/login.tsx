@@ -22,7 +22,7 @@ type Inputs = {
   providerToken: '';
   provider: 'LOCAL';
 };
-export function Login() {
+export function Login({ showRegister }: { showRegister: boolean }) {
   const t = useT();
   const [loading, setLoading] = useState(false);
   const [notActivated, setNotActivated] = useState(false);
@@ -71,12 +71,9 @@ export function Login() {
       <form className="flex-1 flex" onSubmit={form.handleSubmit(onSubmit)}>
         <div className="flex flex-col flex-1">
           <div>
-            <h1 className="text-[40px] font-[500] -tracking-[0.8px] text-start cursor-pointer">
+            <h1 className="text-[40px] leading-[44px] font-[700] text-start mb-[32px]">
               {t('sign_in', 'Sign In')}
             </h1>
-          </div>
-          <div className="text-[14px] mt-[32px] mb-[12px]">
-            {t('continue_with', 'Continue With')}
           </div>
           <div className="flex flex-col">
             {isGeneral && genericOauth ? (
@@ -91,13 +88,10 @@ export function Login() {
                 {billingEnabled && <WalletProvider />}
               </div>
             )}
-            <div className="h-[20px] mb-[24px] mt-[24px] relative">
-              <div className="absolute w-full h-[1px] bg-fifth top-[50%] -translate-y-[50%]" />
-              <div
-                className={`absolute z-[1] justify-center items-center w-full start-0 -top-[4px] flex`}
-              >
-                <div className="px-[16px]">{t('or', 'or')}</div>
-              </div>
+            <div className="my-[24px] flex items-center gap-[16px] text-[13px] text-newTableText">
+              <div className="flex-1 h-[1px] bg-newBgLineColor" />
+              {t('or', 'or')}
+              <div className="flex-1 h-[1px] bg-newBgLineColor" />
             </div>
             <div className="flex flex-col gap-[12px]">
               <div className="text-textColor">
@@ -107,6 +101,7 @@ export function Login() {
                   {...form.register('email')}
                   type="email"
                   placeholder={t('email_address', 'Email Address')}
+                  className="!bg-transparent !h-[48px] !border-newSep focus-within:!border-newAccent transition-colors"
                 />
                 <Input
                   label="Password"
@@ -115,10 +110,11 @@ export function Login() {
                   autoComplete="off"
                   type="password"
                   placeholder={t('label_password', 'Password')}
+                  className="!bg-transparent !h-[48px] !border-newSep focus-within:!border-newAccent transition-colors"
                 />
               </div>
               {notActivated && (
-                <div className="bg-amber-500/10 border border-amber-500/30 rounded-[10px] p-4 mb-4">
+                <div className="bg-amber-500/10 border border-amber-500/30 p-4 mb-4">
                   <p className="text-amber-400 text-sm mb-2">
                     {t(
                       'account_not_activated',
@@ -133,26 +129,31 @@ export function Login() {
                   </Link>
                 </div>
               )}
-              <div className="text-center mt-6">
+              <div className="mt-[8px]">
                 <div className="w-full flex">
                   <Button
                     type="submit"
-                    className="flex-1 rounded-[10px] !h-[52px]"
+                    className="flex-1 !h-[48px] font-[700]"
                     loading={loading}
                   >
                     {t('sign_in_1', 'Sign in')}
                   </Button>
                 </div>
-                <p className="mt-4 text-sm">
-                  {t('don_t_have_an_account', "Don't Have An Account?")}&nbsp;
-                  <Link href="/auth" className="underline cursor-pointer">
-                    {t('sign_up', 'Sign Up')}
-                  </Link>
-                </p>
-                <p className="mt-4 text-sm">
+                {showRegister && (
+                  <p className="mt-[24px] text-[14px] text-newTableText">
+                    {t('don_t_have_an_account', "Don't Have An Account?")}&nbsp;
+                    <Link
+                      href="/auth"
+                      className="text-newTextColor font-[700] border-b-2 border-newAccent"
+                    >
+                      {t('sign_up', 'Sign Up')}
+                    </Link>
+                  </p>
+                )}
+                <p className="mt-[24px] text-[14px]">
                   <Link
                     href="/auth/forgot"
-                    className="underline hover:font-bold cursor-pointer"
+                    className="text-newTableText hover:text-newTextColor transition-colors"
                   >
                     {t('forgot_password', 'Forgot password')}
                   </Link>

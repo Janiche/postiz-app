@@ -31,7 +31,7 @@ export const AnalyticsComponent: FC = () => {
       {/*<div className="w-[318px] bg-third mt-[-44px] p-[16px]">*/}
       {/*    <h2 className="text-[20px]">News Feed</h2>*/}
       {/*    <div className="my-[30px] flex h-[32px]">*/}
-      {/*        <div className="flex-1 bg-forth flex justify-center items-center">*/}
+      {/*        <div className="flex-1 bg-btnPrimary flex justify-center items-center">*/}
       {/*            Global*/}
       {/*        </div>*/}
       {/*        <div className="flex-1 bg-primary flex justify-center items-center">*/}

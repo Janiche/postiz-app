@@ -1,11 +1,9 @@
-import { getT } from '@gitroom/react/translation/get.translation.service.backend';
-
 export const dynamic = 'force-dynamic';
 import { ReactNode } from 'react';
 import loadDynamic from 'next/dynamic';
-import { TestimonialComponent } from '@gitroom/frontend/components/auth/testimonial.component';
 import { AttributionComponent } from '@gitroom/frontend/components/auth/attribution.component';
-import { LogoTextComponent } from '@gitroom/frontend/components/ui/logo-text.component';
+import { BrandPanelComponent } from '@gitroom/frontend/components/auth/brand.panel.component';
+import SafeImage from '@gitroom/react/helpers/safe.image';
 import { MantineWrapper } from '@gitroom/react/helpers/mantine.wrapper';
 import { Toaster } from '@gitroom/react/toaster/toaster';
 const ReturnUrlComponent = loadDynamic(() => import('./return.url.component'));
@@ -14,30 +12,25 @@ export default async function AuthLayout({
 }: {
   children: ReactNode;
 }) {
-  const t = await getT();
-
   return (
     <MantineWrapper>
       <Toaster />
-      <div className="bg-[#0E0E0E] flex flex-1 p-[12px] gap-[12px] min-h-screen w-screen text-white">
+      <div className="bg-newBgColor flex flex-1 min-h-screen w-screen text-newTextColor">
         {/*<style>{`html, body {overflow-x: hidden;}`}</style>*/}
         <ReturnUrlComponent />
         <AttributionComponent />
-        <div className="flex flex-col py-[40px] px-[20px] flex-1 lg:w-[600px] lg:flex-none rounded-[12px] text-white p-[12px] bg-[#1A1919]">
-          <div className="w-full max-w-[440px] mx-auto justify-center gap-[20px] h-full flex flex-col text-white">
-            <LogoTextComponent />
-            <div className="flex">{children}</div>
+        <div className="flex flex-col py-[28px] px-[20px] lg:py-[40px] lg:px-[48px] flex-1 lg:w-[560px] lg:flex-none">
+          <SafeImage
+            src="/nowhen-archive-logo.png"
+            alt="Nowhen Archive"
+            width={56}
+            height={56}
+          />
+          <div className="w-full max-w-[400px] mx-auto flex flex-1 items-center py-[40px]">
+            {children}
           </div>
         </div>
-        <div className="text-[36px] flex-1 pt-[88px] hidden lg:flex flex-col items-center">
-          <div className="text-center">
-            Over <span className="text-[42px] text-[#FC69FF]">20,000+</span>{' '}
-            Entrepreneurs use
-            <br />
-            Postiz To Grow Their Social Presence
-          </div>
-          <TestimonialComponent />
-        </div>
+        <BrandPanelComponent />
       </div>
     </MantineWrapper>
   );

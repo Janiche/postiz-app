@@ -52,7 +52,7 @@ const TimeField: FC<{
           }
           setText(null);
         }}
-        className="w-full h-[52px] rounded-[10px] border border-newColColor focus:border-btnPrimary bg-newBgColorInner text-center text-[14px] text-textColor outline-none"
+        className="w-full h-[52px] rounded-[10px] border border-newColColor focus:border-newAccent bg-newBgColorInner text-center text-[14px] text-textColor outline-none"
       />
       <div onClick={step(-1)} className="cursor-pointer">
         <DropdownArrowIcon />
@@ -158,7 +158,7 @@ export const DatePickerPanel: FC<{
                   : modifiers.outside
                   ? '!text-newTextColor/20 !font-[400]'
                   : dayjs(day).isSame(toPickerDate(newDayjs()), 'day')
-                  ? '!text-[#FC69FF] !font-[600]'
+                  ? '!text-newAccent !font-[600]'
                   : '!text-textItemBlur !font-[400]'
               )
             }
@@ -246,7 +246,7 @@ export const DatePickerPanel: FC<{
             return '!text-gray';
           }
           if (modifiers.selected) {
-            return '!text-white !bg-seventh !outline-none';
+            return '!text-btnPrimaryText !bg-btnPrimary !outline-none';
           }
           return '!text-textColor';
         }}

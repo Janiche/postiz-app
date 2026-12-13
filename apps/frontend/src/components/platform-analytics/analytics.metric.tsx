@@ -171,7 +171,7 @@ export const MetricTile: FC<{
         <TileContext metric={metric} value={value} />
       </div>
       {selected && (
-        <div className="absolute start-0 end-0 bottom-0 h-[2px] bg-btnPrimary" />
+        <div className="absolute start-0 end-0 bottom-0 h-[2px] bg-newAccent" />
       )}
     </>
   );
