@@ -15,6 +15,7 @@ export interface ExternalPost {
   };
 }
 
+// One file of EXTERNAL_POSTS_FILE: the posts of one tool
 export interface ExternalPosts {
   // the name of the tool they come from
   source: string;
