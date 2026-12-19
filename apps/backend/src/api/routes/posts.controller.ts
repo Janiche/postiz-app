@@ -55,6 +55,14 @@ export class PostsController {
     return this._postsService.getStatistics(org.id, id);
   }
 
+  @Get('/:id/scores')
+  getScores(
+    @GetOrgFromRequest() org: Organization,
+    @Param('id') id: string
+  ) {
+    return this._postsService.getScores(org.id, id);
+  }
+
   @Get('/:id/missing')
   async getMissingContent(
     @GetOrgFromRequest() org: Organization,

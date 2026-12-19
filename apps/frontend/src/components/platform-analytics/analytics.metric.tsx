@@ -17,6 +17,8 @@ export interface AnalyticsMetric {
   notDaily?: boolean;
   aggregation?: 'sum' | 'average' | 'latest';
   breakdowns?: AnalyticsBreakdownItem[];
+  // the metric along the length of a video, position 0-1
+  curve?: Array<{ position: number; total: string | number }>;
   total?: string;
   previous?: { total: string; from: string; to: string };
 }

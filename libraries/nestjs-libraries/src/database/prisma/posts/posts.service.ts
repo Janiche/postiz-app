@@ -20,6 +20,7 @@ import {
 import { GetPostsDto } from '@gitroom/nestjs-libraries/dtos/posts/get.posts.dto';
 import { GetPostsListDto } from '@gitroom/nestjs-libraries/dtos/posts/get.posts.list.dto';
 import { SearchPostsDto } from '@gitroom/nestjs-libraries/dtos/posts/search.posts.dto';
+import { PostScoresDto } from '@gitroom/nestjs-libraries/dtos/posts/post.scores.dto';
 import { groupBy, shuffle, uniqBy } from 'lodash';
 import { v4 as uuidv4 } from 'uuid';
 import { CreateGeneratedPostsDto } from '@gitroom/nestjs-libraries/dtos/generator/create.generated.posts.dto';
@@ -1921,5 +1922,29 @@ export class PostsService {
 
   deleteTag(id: string, orgId: string) {
     return this._postRepository.deleteTag(id, orgId);
+  }
+
+  getScores(orgId: string, postId: string) {
+    return this._postRepository.getScores(orgId, postId);
+  }
+
+  async setScores(orgId: string, postId: string, body: PostScoresDto) {
+    // a tool can't give two scores the same name
+    const labels = body.scores.map((score) => score.label);
+    if (new Set(labels).size !== labels.length) {
+      throw new BadRequestException('Each score needs its own label');
+    }
+
+    const saved = await this._postRepository.setScores(
+      orgId,
+      postId,
+      body.source,
+      body.scores
+    );
+    if (!saved) {
+      throw new BadRequestException('Post not found');
+    }
+
+    return this.getScores(orgId, postId);
   }
 }

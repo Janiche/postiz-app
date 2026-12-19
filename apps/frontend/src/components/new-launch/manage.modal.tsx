@@ -25,6 +25,7 @@ import {
 } from '@gitroom/frontend/components/new-launch/providers/show.all.providers';
 import { getProviderSettingsMeta } from '@gitroom/frontend/components/new-launch/providers/high.order.provider';
 import { useExistingData } from '@gitroom/frontend/components/launches/helpers/use.existing.data';
+import { PostScores } from '@gitroom/frontend/components/launches/post.scores';
 import { useLaunchStore } from '@gitroom/frontend/components/new-launch/store';
 import {
   DatePicker,
@@ -1265,7 +1266,10 @@ export const ManageModal: FC<AddEditModalProps> = (props) => {
                 scrollClasses="!pe-[20px]"
                 className="absolute mobile:static top-0 p-[20px] pe-[8px] mobile:p-[16px] left-0 w-full h-full mobile:h-auto overflow-x-hidden overflow-y-scroll mobile:overflow-y-visible scrollbar scrollbar-thumb-newColColor scrollbar-track-newBgColorInner"
               >
-                <ShowAllProviders ref={ref} />
+                <div className="flex flex-col gap-[20px]">
+                  <PostScores postId={channel.posts?.[0]?.id} />
+                  <ShowAllProviders ref={ref} />
+                </div>
               </Scrollable>
             </div>
           </div>

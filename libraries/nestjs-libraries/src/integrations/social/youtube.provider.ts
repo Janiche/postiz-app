@@ -8,7 +8,7 @@ import {
 } from '@gitroom/nestjs-libraries/integrations/social/social.integrations.interface';
 import { Integration } from '@prisma/client';
 import { makeSecureId } from '@gitroom/nestjs-libraries/services/make.secure.id';
-import { google } from 'googleapis';
+import { google, youtubeAnalytics_v2 } from 'googleapis';
 import { OAuth2Client } from 'google-auth-library/build/src/auth/oauth2client';
 import { YoutubeSettingsDto } from '@gitroom/nestjs-libraries/dtos/posts/providers-settings/youtube.settings.dto';
 import {
@@ -1138,6 +1138,127 @@ export class YoutubeProvider extends SocialAbstract implements SocialProvider {
     }
   }
 
+  // How long the video was watched and who kept watching, from YouTube
+  // Analytics since the video was published. YouTube is a day or two behind,
+  // so a new video has none yet; whatever fails is left out, the statistics
+  // above still show
+  private async videoRetention(
+    youtubeAnalytics: youtubeAnalytics_v2.Youtubeanalytics,
+    videoId: string,
+    publishedAt?: string | null,
+    duration?: string | null
+  ): Promise<AnalyticsData[]> {
+    const today = dayjs().format('YYYY-MM-DD');
+    const query = async (metrics: string, dimensions?: string) => {
+      try {
+        const { data } = await youtubeAnalytics.reports.query({
+          ids: 'channel==MINE',
+          // YouTube counts days in Pacific time: a day earlier never misses
+          // the first one, and before publishing there is nothing to count
+          startDate: dayjs(publishedAt || undefined)
+            .subtract(1, 'day')
+            .format('YYYY-MM-DD'),
+          endDate: today,
+          metrics,
+          filters: `video==${videoId}`,
+          ...(dimensions ? { dimensions } : {}),
+        });
+        const columns = data?.columnHeaders?.map((p) => p.name!) || [];
+        return (data?.rows || []).map((row) =>
+          columns.reduce((acc, column, index) => {
+            acc[column] = Number(row[index]);
+            return acc;
+          }, {} as Record<string, number>)
+        );
+      } catch (err: any) {
+        console.error(
+          'Error fetching YouTube video retention:',
+          err?.message || err
+        );
+        return [];
+      }
+    };
+
+    // engagedViews is newer and may be refused, so it can't drop the others
+    const [[totals], [engaged], curve] = await Promise.all([
+      query(
+        'averageViewDuration,averageViewPercentage,shares,subscribersGained'
+      ),
+      query('engagedViews'),
+      query('audienceWatchRatio', 'elapsedVideoTimeRatio'),
+    ]);
+
+    const metric = (
+      label: string,
+      total: number | undefined,
+      flags: Partial<AnalyticsData> = {}
+    ): AnalyticsData[] =>
+      total === undefined || isNaN(total)
+        ? []
+        : [
+            {
+              label,
+              percentageChange: 0,
+              ...flags,
+              data: [{ total: String(total), date: today }],
+            },
+          ];
+
+    // the part of the audience still watching at a point of the video (0-1),
+    // read at the last point of the curve at or before it
+    const points = curve.sort(
+      (a, b) => a.elapsedVideoTimeRatio - b.elapsedVideoTimeRatio
+    );
+    const watchingAt = (fraction: number) => {
+      const before = points.filter(
+        (p) => p.elapsedVideoTimeRatio <= fraction + 1e-9
+      );
+      return (before[before.length - 1] || points[0])?.audienceWatchRatio;
+    };
+
+    // ISO 8601 duration of a video, e.g. PT1M5S
+    const [, hours, minutes, seconds] =
+      (duration || '').match(/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/) || [];
+    const length =
+      Number(hours || 0) * 3600 +
+      Number(minutes || 0) * 60 +
+      Number(seconds || 0);
+    const stayed = length ? watchingAt(Math.min(1, 3 / length)) : undefined;
+
+    return [
+      ...metric(
+        'Average Seconds Watched',
+        totals?.averageViewDuration
+      ),
+      ...metric('Average View Percentage', totals?.averageViewPercentage, {
+        average: true,
+      }),
+      ...metric('Engaged Views', engaged?.engagedViews),
+      ...metric('Shares', totals?.shares),
+      ...metric('Subscribers Gained', totals?.subscribersGained),
+      // the same metric Instagram gives: the % of views that left in the
+      // first 3 seconds. The curve counts replays, so on a looping Short
+      // those still watching can pass 1 and this reads 0
+      ...metric(
+        'Skip Rate',
+        stayed === undefined
+          ? undefined
+          : Math.round(Math.max(0, 1 - stayed) * 10000) / 100,
+        { average: true }
+      ),
+      // kept as YouTube gives it, above 100% when the Short is replayed; the
+      // whole curve goes with it
+      ...metric('Completion Rate', points.length ? watchingAt(1) : undefined, {
+        average: true,
+        ratio: true,
+        curve: points.map((p) => ({
+          position: p.elapsedVideoTimeRatio,
+          total: String(p.audienceWatchRatio),
+        })),
+      }),
+    ];
+  }
+
   async postAnalytics(
     integrationId: string,
     accessToken: string,
@@ -1147,13 +1268,13 @@ export class YoutubeProvider extends SocialAbstract implements SocialProvider {
     const today = dayjs().format('YYYY-MM-DD');
 
     try {
-      const { client, youtube } = clientAndYoutube();
+      const { client, youtube, youtubeAnalytics } = clientAndYoutube();
       client.setCredentials({ access_token: accessToken });
       const youtubeClient = youtube(client);
 
       // Fetch video statistics
       const response = await youtubeClient.videos.list({
-        part: ['statistics', 'snippet'],
+        part: ['statistics', 'snippet', 'contentDetails'],
         id: [postId],
       });
 
@@ -1197,6 +1318,15 @@ export class YoutubeProvider extends SocialAbstract implements SocialProvider {
           data: [{ total: String(stats.favoriteCount), date: today }],
         });
       }
+
+      result.push(
+        ...(await this.videoRetention(
+          youtubeAnalytics(client),
+          postId,
+          video.snippet?.publishedAt,
+          video.contentDetails?.duration
+        ))
+      );
 
       return result;
     } catch (err: any) {
