@@ -1753,14 +1753,15 @@ export class InstagramProvider
           case 'navigation':
             label = 'Story Navigation';
             break;
-          // Watch times come in milliseconds
+          // Watch times come in milliseconds, kept to one decimal: a short
+          // reel is watched for a few seconds, so whole ones hide the change
           case 'ig_reels_avg_watch_time':
             label = 'Average Seconds Watched';
-            total = Math.round(Number(value) / 1000);
+            total = Math.round(Number(value) / 100) / 10;
             break;
           case 'ig_reels_video_view_total_time':
             label = 'Minutes Watched';
-            total = Math.round(Number(value) / 60000);
+            total = Math.round(Number(value) / 6000) / 10;
             break;
           case 'reels_skip_rate':
             label = 'Skip Rate';
