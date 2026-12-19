@@ -1942,7 +1942,7 @@ export class PostsService {
       body.scores
     );
     if (!saved) {
-      throw new BadRequestException('Post not found');
+      throw new NotFoundException('Post not found');
     }
 
     return this.getScores(orgId, postId);

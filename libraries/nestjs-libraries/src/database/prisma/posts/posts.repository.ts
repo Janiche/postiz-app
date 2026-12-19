@@ -1,4 +1,7 @@
-import { PrismaRepository } from '@gitroom/nestjs-libraries/database/prisma/prisma.service';
+import {
+  PrismaRepository,
+  PrismaTransaction,
+} from '@gitroom/nestjs-libraries/database/prisma/prisma.service';
 import { Injectable } from '@nestjs/common';
 import { Post as PostBody } from '@gitroom/nestjs-libraries/dtos/posts/create.post.dto';
 import {
@@ -40,6 +43,7 @@ export class PostsRepository {
     private _tagsPosts: PrismaRepository<'tagsPosts'>,
     private _errors: PrismaRepository<'errors'>,
     private _postScores: PrismaRepository<'postScore'>,
+    private _transaction: PrismaTransaction,
     private _encryptionService: EncryptionService
   ) {}
 
@@ -1584,11 +1588,15 @@ export class PostsRepository {
       return false;
     }
 
-    await this._postScores.model.postScore.deleteMany({
-      where: { organizationId: orgId, postId, source },
-    });
-    if (scores.length) {
-      await this._postScores.model.postScore.createMany({
+    // in one go: a failed write keeps the scores of before
+    await this._transaction.model.$transaction(async (tx) => {
+      await tx.postScore.deleteMany({
+        where: { organizationId: orgId, postId, source },
+      });
+      if (!scores.length) {
+        return;
+      }
+      await tx.postScore.createMany({
         data: scores.map((score, position) => ({
           organizationId: orgId,
           postId,
@@ -1600,7 +1608,7 @@ export class PostsRepository {
           position,
         })),
       });
-    }
+    });
     return true;
   }
 }

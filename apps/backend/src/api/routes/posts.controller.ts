@@ -56,7 +56,7 @@ export class PostsController {
   }
 
   @Get('/:id/scores')
-  getScores(
+  async getScores(
     @GetOrgFromRequest() org: Organization,
     @Param('id') id: string
   ) {

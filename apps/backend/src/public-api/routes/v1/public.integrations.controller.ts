@@ -696,7 +696,7 @@ export class PublicIntegrationsController {
   }
 
   @Get('/posts/:id/scores')
-  getPostScores(
+  async getPostScores(
     @GetOrgFromRequest() org: Organization,
     @Param('id') id: string
   ) {
@@ -705,7 +705,7 @@ export class PublicIntegrationsController {
   }
 
   @Put('/posts/:id/scores')
-  setPostScores(
+  async setPostScores(
     @GetOrgFromRequest() org: Organization,
     @Param('id') id: string,
     @Body() body: PostScoresDto
