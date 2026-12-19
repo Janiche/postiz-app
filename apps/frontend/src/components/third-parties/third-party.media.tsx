@@ -167,6 +167,7 @@ export const ThirdPartyMedia: FC<{
     );
   }, []);
 
+  // its own key: the integrations page keeps the whole list under 'third-party'
   const { data, isLoading, mutate } = useSWR(
     'third-party-media',
     thirdParties,

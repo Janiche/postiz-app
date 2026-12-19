@@ -157,12 +157,7 @@ export const ThirdPartyComponent = () => {
           )}
         </div>
       )}
-      {!isLoading && (
-        <ThirdPartyListComponent
-          reload={mutate}
-          connected={data?.map((p: any) => p.identifier)}
-        />
-      )}
+      <ThirdPartyListComponent reload={mutate} />
     </div>
   );
 };
