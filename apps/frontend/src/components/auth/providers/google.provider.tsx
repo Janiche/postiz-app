@@ -13,7 +13,7 @@ export const GoogleProvider = () => {
   return (
     <div
       onClick={gotoLogin}
-      className={`cursor-pointer flex-1 h-[48px] flex justify-center items-center text-[15px] font-[700] text-newTextColor gap-[10px] border border-newTextColor hover:bg-boxHover transition-colors`}
+      className={`cursor-pointer flex-1 h-[48px] flex justify-center items-center text-[15px] font-[700] text-newTextColor gap-[10px] rounded-[8px] border border-newTableBorder hover:bg-boxHover transition-colors`}
     >
       <div>
         <svg

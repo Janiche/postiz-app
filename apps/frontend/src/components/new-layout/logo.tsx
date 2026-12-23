@@ -1,15 +1,14 @@
 'use client';
 
-import SafeImage from '@gitroom/react/helpers/safe.image';
-
+// The mark of the app, as Script-Studio's "S" and Reel-Studio's "R": its
+// initial on the accent
 export const Logo = () => {
   return (
-    <SafeImage
-      src="/nowhen-archive-logo.png"
-      alt="Nowhen Archive"
-      width={48}
-      height={48}
-      className="mt-[8px] min-w-[48px] min-h-[48px]"
-    />
+    <div
+      title="Postiz"
+      className="w-[44px] h-[44px] rounded-[12px] bg-newAccent flex items-center justify-center text-white text-[18px] font-[700]"
+    >
+      P
+    </div>
   );
 };

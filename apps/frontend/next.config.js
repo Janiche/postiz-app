@@ -3,6 +3,11 @@ import { withSentryConfig } from '@sentry/nextjs';
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // In development, Next.js only serves its scripts to localhost: also let the
+  // host of FRONTEND_URL load them (e.g. the machine's Tailscale address)
+  allowedDevOrigins: process.env.FRONTEND_URL
+    ? [new URL(process.env.FRONTEND_URL).hostname]
+    : [],
   experimental: {
     proxyTimeout: 90_000,
   },
