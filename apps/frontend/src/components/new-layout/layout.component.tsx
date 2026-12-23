@@ -108,7 +108,7 @@ export const LayoutComponent = ({ children }: { children: ReactNode }) => {
                   <div className="flex-1 flex gap-[8px]">
                     <Support />
                     {/* always shown, as in Script-Studio and Reel-Studio */}
-                    <div className="flex flex-col bg-newBgColorInner w-[80px] shrink-0 rounded-[12px]">
+                    <div className="flex flex-col bg-newBgColorInner w-[80px] mobile:w-[64px] shrink-0 rounded-[12px]">
                       <div
                         id="left-menu"
                         className={clsx(
