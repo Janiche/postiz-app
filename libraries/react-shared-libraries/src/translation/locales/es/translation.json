@@ -1637,5 +1637,10 @@
   "app_mnemonic": "Frase de recuperación de la app",
   "bot_name": "Nombre del bot",
   "network_keys_missing": "Falta la clave",
-  "network_keys_missing_message": "Esta red necesita sus claves primero, mira en Configuración > API"
+  "network_keys_missing_message": "Esta red necesita sus claves primero, mira en Configuración > API",
+  "apps_switch": "Cambiar de app",
+  "apps_write": "Escribir",
+  "apps_make": "Hacer los videos",
+  "apps_publish": "Publicar",
+  "apps_here": "Estás aquí"
 }
