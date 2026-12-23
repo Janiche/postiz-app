@@ -1,7 +1,7 @@
 'use client';
 
 import React, { ReactNode, useCallback, useEffect } from 'react';
-import { Logo } from '@gitroom/frontend/components/new-layout/logo';
+import { SelectorDeApps } from '@gitroom/frontend/components/new-layout/selector.de.apps';
 import { spaceGrotesk } from '@gitroom/frontend/fonts/space-grotesk/space.grotesk.font';
 const ModeComponent = dynamic(
   () => import('@gitroom/frontend/components/layout/mode.component'),
@@ -108,17 +108,17 @@ export const LayoutComponent = ({ children }: { children: ReactNode }) => {
                   <div className="flex-1 flex gap-[8px]">
                     <Support />
                     {/* always shown, as in Script-Studio and Reel-Studio */}
-                    <div className="flex flex-col bg-newBgColorInner w-[80px] mobile:w-[64px] shrink-0 rounded-[12px]">
+                    <div className="relative z-[100] flex flex-col bg-newBgColorInner w-[80px] mobile:w-[64px] shrink-0 rounded-[12px]">
                       <div
                         id="left-menu"
                         className={clsx(
-                          'fixed h-full w-[64px] start-[20px] flex flex-1 top-0 mobile:static mobile:h-auto mobile:min-h-full mobile:mx-auto',
+                          'fixed z-[100] h-full w-[64px] start-[20px] flex flex-1 top-0 mobile:static mobile:h-auto mobile:min-h-full mobile:mx-auto',
                           user?.admin && 'pt-[52px] max-h-[1000px]:w-[500px]'
                         )}
                       >
                         <div className="flex flex-col h-full gap-[32px] mobile:gap-[16px] flex-1 min-w-0 pt-[12px] pb-[20px] mobile:pb-[12px]">
-                          <div className="flex justify-center">
-                            <Logo />
+                          <div className="flex justify-center mt-[12px] mobile:mt-0">
+                            <SelectorDeApps />
                           </div>
                           <TopMenu />
                         </div>

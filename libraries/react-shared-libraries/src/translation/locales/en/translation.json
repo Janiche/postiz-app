@@ -1154,5 +1154,10 @@
   "tiktok_music_library_only": "Only trending tracks from TikTok's commercial music library can be attached here. Other TikTok sounds are not available.",
   "tiktok_music_preview_unavailable": "Preview unavailable",
   "instagram_audio_preview_unavailable": "Preview unavailable",
-  "billing_cancel_unpaid_confirmation": "Your last payment did not go through, so cancelling takes effect immediately: you will lose access to Nowhen Archive as soon as you confirm, are you sure?"
+  "billing_cancel_unpaid_confirmation": "Your last payment did not go through, so cancelling takes effect immediately: you will lose access to Nowhen Archive as soon as you confirm, are you sure?",
+  "apps_switch": "Switch app",
+  "apps_write": "Write",
+  "apps_make": "Make the videos",
+  "apps_publish": "Publish",
+  "apps_here": "You are here"
 }
