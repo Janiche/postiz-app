@@ -32,6 +32,11 @@ export class ThirdPartyManager {
       Reflect.getMetadata('third:party', ThirdPartyAbstract) || []
     ).find((p: any) => p.identifier === identifier);
 
+    // an integration saved for a provider that was removed since
+    if (!thirdParty) {
+      return undefined;
+    }
+
     return { ...thirdParty, instance: this._moduleRef.get(thirdParty.target) };
   }
 

@@ -15,6 +15,8 @@ import {
 } from '@gitroom/frontend/components/platform-analytics/analytics.metric';
 import { BreakdownPanels } from '@gitroom/frontend/components/platform-analytics/analytics.breakdowns';
 import { AnalyticsChart } from '@gitroom/frontend/components/platform-analytics/analytics.chart';
+import { AnalyticsRetention } from '@gitroom/frontend/components/platform-analytics/analytics.retention';
+import { PostScores } from '@gitroom/frontend/components/launches/post.scores';
 
 // Headline numbers of a post, the rest in one line under them
 const MAX_TILES = 4;
@@ -68,6 +70,7 @@ export const StatisticsModal: FC<{
     [analyticsData]
   );
   const series = metrics.find((metric) => isSeries(metric));
+  const retention = metrics.find((metric) => metric.curve?.length);
 
   const isLoading = isLoadingStatistics || isLoadingAnalytics;
 
@@ -81,6 +84,7 @@ export const StatisticsModal: FC<{
         <MissingReleaseModal postId={postId} onSuccess={() => mutateAnalytics()} />
       ) : (
         <div className="flex flex-col gap-[24px]">
+          <PostScores postId={postId} />
           {/* Post Analytics Section */}
           {analyticsData && Array.isArray(analyticsData) && analyticsData.length > 0 && (
             <div className="flex flex-col gap-[14px]">
@@ -142,6 +146,11 @@ export const StatisticsModal: FC<{
               {series && (
                 <div className="p-[16px] bg-newTableHeader border border-newTableBorder rounded-[12px]">
                   <AnalyticsChart metric={series} className="h-[220px]" />
+                </div>
+              )}
+              {retention && (
+                <div className="p-[16px] bg-newTableHeader border border-newTableBorder rounded-[12px]">
+                  <AnalyticsRetention metric={retention} />
                 </div>
               )}
             </div>

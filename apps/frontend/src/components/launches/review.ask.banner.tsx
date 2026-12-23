@@ -56,7 +56,7 @@ export const ReviewAskBanner: FC = () => {
   return (
     <div
       role="status"
-      className="flex items-center gap-[12px] p-[16px] rounded-[12px] bg-newTableHeader border border-newTableBorder border-s-[3px] border-s-btnPrimary mobile:flex-wrap"
+      className="flex items-center gap-[12px] p-[16px] rounded-[12px] bg-newTableHeader border border-newTableBorder border-s-[3px] border-s-newAccent mobile:flex-wrap"
     >
       <div className="flex-1 min-w-0 flex flex-col gap-[2px]">
         <div className="text-[14px] font-[600]">
@@ -73,7 +73,7 @@ export const ReviewAskBanner: FC = () => {
       <button
         type="button"
         onClick={act('review')}
-        className="h-[36px] px-[12px] rounded-[8px] bg-btnPrimary text-white text-[13px] font-[500] whitespace-nowrap mobile:order-last mobile:w-full"
+        className="h-[36px] px-[12px] rounded-[8px] bg-btnPrimary text-btnPrimaryText text-[13px] font-[500] whitespace-nowrap mobile:order-last mobile:w-full"
       >
         {t('review_ask_button', 'Review us on {{platform}}', {
           platform: data.platform,
@@ -84,7 +84,7 @@ export const ReviewAskBanner: FC = () => {
         type="button"
         onClick={act('close')}
         aria-label={t('close', 'Close')}
-        className="w-[36px] h-[36px] shrink-0 flex items-center justify-center rounded-[8px] text-textItemBlur hover:text-newTextColor hover:bg-boxFocused"
+        className="w-[36px] h-[36px] shrink-0 flex items-center justify-center rounded-[8px] text-textItemBlur hover:text-textItemFocused hover:bg-boxFocused"
       >
         <CloseIcon size={16} />
       </button>

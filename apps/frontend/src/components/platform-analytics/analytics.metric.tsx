@@ -17,6 +17,8 @@ export interface AnalyticsMetric {
   notDaily?: boolean;
   aggregation?: 'sum' | 'average' | 'latest';
   breakdowns?: AnalyticsBreakdownItem[];
+  // the metric along the length of a video, position 0-1
+  curve?: Array<{ position: number; total: string | number }>;
   total?: string;
   previous?: { total: string; from: string; to: string };
 }
@@ -171,7 +173,7 @@ export const MetricTile: FC<{
         <TileContext metric={metric} value={value} />
       </div>
       {selected && (
-        <div className="absolute start-0 end-0 bottom-0 h-[2px] bg-btnPrimary" />
+        <div className="absolute start-0 end-0 bottom-0 h-[2px] bg-newAccent" />
       )}
     </>
   );

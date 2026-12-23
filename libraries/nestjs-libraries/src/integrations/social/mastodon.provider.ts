@@ -97,6 +97,13 @@ export class MastodonProvider extends SocialAbstract implements SocialProvider {
     )}&scope=${this.scopes.join('+')}&state=${state}`;
   }
 
+  isConfigured() {
+    return (
+      !!process.env.MASTODON_CLIENT_ID &&
+      !!process.env.MASTODON_CLIENT_SECRET
+    );
+  }
+
   async generateAuthUrl() {
     const state = makeSecureId(6);
     const url = this.generateUrlDynamic(

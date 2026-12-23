@@ -26,12 +26,12 @@ export const Slider: FC<{
         }
       }}
       className={clsx(
-        'w-[57px] h-[34px] p-[4px] border-fifth border rounded-[100px] outline-none focus-visible:ring-2 focus-visible:ring-btnPrimary',
+        'w-[57px] h-[34px] p-[4px] border-fifth border rounded-full outline-none focus-visible:ring-2 focus-visible:ring-newAccent',
         value === 'on' && fill && 'bg-customColor4'
       )}
       onClick={change}
     >
-      <div className="w-full h-full relative rounded-[100px]">
+      <div className="w-full h-full relative rounded-full">
         <div
           className={clsx(
             'absolute left-0 top-0 w-[24px] h-[24px] bg-customColor5 rounded-full transition-all cursor-pointer',

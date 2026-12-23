@@ -25,6 +25,7 @@ import {
 } from '@gitroom/frontend/components/new-launch/providers/show.all.providers';
 import { getProviderSettingsMeta } from '@gitroom/frontend/components/new-launch/providers/high.order.provider';
 import { useExistingData } from '@gitroom/frontend/components/launches/helpers/use.existing.data';
+import { PostScores } from '@gitroom/frontend/components/launches/post.scores';
 import { useLaunchStore } from '@gitroom/frontend/components/new-launch/store';
 import {
   DatePicker,
@@ -308,7 +309,7 @@ export const ManageModal: FC<AddEditModalProps> = (props) => {
                     <div className="mt-[10px] text-[14px]">
                       {t(
                         'delete_published_post_note',
-                        'A published post is removed from Postiz only and stays live where it was published.'
+                        'A published post is removed from Nowhen Archive only and stays live where it was published.'
                       )}
                     </div>
                   )}
@@ -369,7 +370,7 @@ export const ManageModal: FC<AddEditModalProps> = (props) => {
           (existingData.posts?.[0]?.state === 'PUBLISHED'
             ? ` ${t(
                 'delete_this_published_post_note',
-                'It is removed from Postiz only and stays live where it was published.'
+                'It is removed from Nowhen Archive only and stays live where it was published.'
               )}`
             : ''),
         t('yes_delete_it', 'Yes, delete it!')
@@ -1055,7 +1056,7 @@ export const ManageModal: FC<AddEditModalProps> = (props) => {
       onClick={() => setMobileTab(mobileTab === 'preview' ? 'edit' : 'preview')}
       className={clsx(
         'hidden mobile:flex shrink-0 w-[32px] h-[44px] justify-end items-center cursor-pointer',
-        mobileTab === 'preview' ? 'text-[#FC69FF]' : 'text-[#A3A3A3]'
+        mobileTab === 'preview' ? 'text-newAccent' : 'text-[#A3A3A3]'
       )}
     >
       <EyeIcon />
@@ -1206,17 +1207,17 @@ export const ManageModal: FC<AddEditModalProps> = (props) => {
                     <div
                       onClick={() => setShowSettings(!showSettings)}
                       className={clsx(
-                        'bg-[#612BD3] rounded-[12px] flex items-center gap-[8px] cursor-pointer p-[12px] mobile:hidden',
+                        'bg-btnPrimary rounded-[12px] flex items-center gap-[8px] cursor-pointer p-[12px] mobile:hidden',
                         showSettings ? '!rounded-b-none' : ''
                       )}
                     >
-                      <div className="flex-1 text-[14px] font-[600] text-white">
+                      <div className="flex-1 text-[14px] font-[600] text-btnPrimaryText">
                         {currentIntegrationText}
                       </div>
                       <div>
                         <ChevronDownIcon
                           rotated={showSettings}
-                          className="text-white"
+                          className="text-btnPrimaryText"
                         />
                       </div>
                     </div>
@@ -1265,7 +1266,10 @@ export const ManageModal: FC<AddEditModalProps> = (props) => {
                 scrollClasses="!pe-[20px]"
                 className="absolute mobile:static top-0 p-[20px] pe-[8px] mobile:p-[16px] left-0 w-full h-full mobile:h-auto overflow-x-hidden overflow-y-scroll mobile:overflow-y-visible scrollbar scrollbar-thumb-newColColor scrollbar-track-newBgColorInner"
               >
-                <ShowAllProviders ref={ref} />
+                <div className="flex flex-col gap-[20px]">
+                  <PostScores postId={channel.posts?.[0]?.id} />
+                  <ShowAllProviders ref={ref} />
+                </div>
               </Scrollable>
             </div>
           </div>
@@ -1321,13 +1325,13 @@ export const ManageModal: FC<AddEditModalProps> = (props) => {
             )}
             {addEditSets && (
               <button
-                className="text-white text-[15px] font-[600] min-w-[180px] btnSub disabled:cursor-not-allowed disabled:opacity-80 outline-none gap-[8px] flex justify-center items-center h-[44px] rounded-[8px] bg-[#612BD3] ps-[20px] pe-[16px]"
+                className="text-btnPrimaryText text-[15px] font-[600] min-w-[180px] btnSub disabled:cursor-not-allowed disabled:opacity-80 outline-none gap-[8px] flex justify-center items-center h-[44px] rounded-[8px] bg-btnPrimary ps-[20px] pe-[16px]"
                 disabled={
                   selectedIntegrations.length === 0 || loading || locked
                 }
                 onClick={schedule('draft')}
               >
-                Save Set
+                {t('save_set', 'Save Set')}
               </button>
             )}
             {!addEditSets && (
@@ -1337,11 +1341,11 @@ export const ManageModal: FC<AddEditModalProps> = (props) => {
                     selectedIntegrations.length === 0 || loading || locked
                   }
                   onClick={schedule('schedule')}
-                  className="text-white relative min-w-[180px] btnSub disabled:cursor-not-allowed disabled:opacity-80 outline-none gap-[8px] flex justify-center items-center h-[44px] rounded-[8px] bg-[#612BD3] ps-[20px] pe-[16px]"
+                  className="text-btnPrimaryText relative min-w-[180px] btnSub disabled:cursor-not-allowed disabled:opacity-80 outline-none gap-[8px] flex justify-center items-center h-[44px] rounded-[8px] bg-btnPrimary ps-[20px] pe-[16px]"
                 >
                   {loading && (
                     <div className="absolute left-[50%] top-[50%] -translate-y-[50%] -translate-x-[50%]">
-                      <div className="animate-spin h-[20px] w-[20px] border-4 border-white border-t-transparent rounded-full" />
+                      <div className="animate-spin h-[20px] w-[20px] border-4 border-current border-t-transparent rounded-full" />
                     </div>
                   )}
                   <div
@@ -1364,7 +1368,7 @@ export const ManageModal: FC<AddEditModalProps> = (props) => {
                     >
                       <DropdownArrowSmallIcon
                         className={clsx(
-                          'group-hover:rotate-180 text-white',
+                          'group-hover:rotate-180',
                           showPostNow && 'rotate-180'
                         )}
                       />
@@ -1383,7 +1387,7 @@ export const ManageModal: FC<AddEditModalProps> = (props) => {
                       showPostNow ? 'flex' : 'hidden group-hover:flex'
                     )}
                   >
-                    <div className="text-white rounded-[8px] bg-[#D82D7E] h-[44px] w-full flex justify-center items-center post-now">
+                    <div className="text-white rounded-[8px] bg-ai h-[44px] w-full flex justify-center items-center post-now">
                       {t('post_now', 'Post Now')}
                     </div>
                   </button>

@@ -35,6 +35,7 @@ import {
   ResolveCommentDto,
 } from '@gitroom/nestjs-libraries/dtos/comments/add.comment.dto';
 import { RealIP } from 'nestjs-real-ip';
+import { ExternalPostsService } from '@gitroom/nestjs-libraries/external-posts/external.posts.service';
 
 @ApiTags('Posts')
 @Controller('/posts')
@@ -42,7 +43,8 @@ export class PostsController {
   constructor(
     private _postsService: PostsService,
     private _agentGraphService: AgentGraphService,
-    private _shortLinkService: ShortLinkService
+    private _shortLinkService: ShortLinkService,
+    private _externalPostsService: ExternalPostsService
   ) {}
 
   @Get('/:id/statistics')
@@ -51,6 +53,14 @@ export class PostsController {
     @Param('id') id: string
   ) {
     return this._postsService.getStatistics(org.id, id);
+  }
+
+  @Get('/:id/scores')
+  async getScores(
+    @GetOrgFromRequest() org: Organization,
+    @Param('id') id: string
+  ) {
+    return this._postsService.getScores(org.id, id);
   }
 
   @Get('/:id/missing')
@@ -166,6 +176,11 @@ export class PostsController {
     @Query() query: GetPostsListDto
   ) {
     return this._postsService.getPostsList(org.id, query);
+  }
+
+  @Get('/external')
+  getExternalPosts() {
+    return this._externalPostsService.getPosts();
   }
 
   @Get('/search')

@@ -40,7 +40,7 @@ export function Forgot() {
       <FormProvider {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)}>
           <div>
-            <h1 className="text-3xl font-bold text-start mb-4 cursor-pointer">
+            <h1 className="text-[40px] leading-[44px] font-[700] text-start mb-[32px]">
               {t('forgot_password_1', 'Forgot Password')}
             </h1>
           </div>
@@ -53,11 +53,12 @@ export function Forgot() {
                   {...form.register('email')}
                   type="email"
                   placeholder={t('email_address', 'Email Address')}
+                  className="!bg-transparent !h-[48px] !border-newSep focus-within:!border-newAccent transition-colors"
                 />
               </div>
-              <div className="text-center mt-6">
+              <div className="mt-[8px]">
                 <div className="w-full flex">
-                  <Button type="submit" className="flex-1 !h-[52px] !rounded-[10px]" loading={loading}>
+                  <Button type="submit" className="flex-1 !h-[48px] font-[700]" loading={loading}>
                     {t(
                       'send_password_reset_email',
                       'Send Password Reset Email'
@@ -65,7 +66,7 @@ export function Forgot() {
                   </Button>
                 </div>
                 <p className="mt-4 text-sm">
-                  <Link href="/auth/login" className="underline cursor-pointer">
+                  <Link href="/auth/login" className="text-newTableText hover:text-newTextColor transition-colors">
                     {t('go_back_to_login', 'Go back to login')}
                   </Link>
                 </p>
@@ -73,14 +74,14 @@ export function Forgot() {
             </>
           ) : (
             <>
-              <div className="text-start mt-6">
+              <div className="text-start">
                 {t(
                   'we_have_send_you_an_email_with_a_link_to_reset_your_password',
                   'We have send you an email with a link to reset your password.'
                 )}
               </div>
               <p className="mt-4 text-sm">
-                <Link href="/auth/login" className="underline cursor-pointer">
+                <Link href="/auth/login" className="text-newTableText hover:text-newTextColor transition-colors">
                   {t('go_back_to_login', 'Go back to login')}
                 </Link>
               </p>

@@ -20,16 +20,24 @@ import isoWeek from 'dayjs/plugin/isoWeek';
 import weekOfYear from 'dayjs/plugin/weekOfYear';
 import { extend } from 'dayjs';
 import useCookie from 'react-use-cookie';
+import { sortBy } from 'lodash';
 import {
   fromUtc,
   newDayjs,
 } from '@gitroom/frontend/components/layout/set.timezone';
 import { timer } from '@gitroom/helpers/utils/timer';
+import { useExternalPosts } from '@gitroom/frontend/components/launches/helpers/use.external.posts';
 import { expandPostsList, expandPosts } from '@gitroom/helpers/utils/posts.list.minify';
 extend(isoWeek);
 extend(weekOfYear);
 
 export type ListStateFilter = 'all' | 'scheduled' | 'draft' | 'published';
+
+const listStates = {
+  scheduled: 'QUEUE',
+  draft: 'DRAFT',
+  published: 'PUBLISHED',
+};
 
 export const CalendarContext = createContext({
   startDate: newDayjs().startOf('isoWeek').format('YYYY-MM-DD'),
@@ -52,6 +60,8 @@ export const CalendarContext = createContext({
       tags: {
         tag: Tags;
       }[];
+      // the tool a read only post comes from
+      external?: string;
     }
   >,
   // the publish date of each post, in the user's timezone. Keyed by the post
@@ -79,6 +89,8 @@ export const CalendarContext = createContext({
       tags: {
         tag: Tags;
       }[];
+      // the tool a read only post comes from
+      external?: string;
     }
   >,
   listPage: 0,
@@ -353,11 +365,41 @@ export const CalendarWeekProvider: FC<{
     [selectedChannels]
   );
 
+  // the posts of another tool, next to the ones of the app
+  // they don't belong to any customer
+  const allExternalPosts = useExternalPosts();
+  const externalPosts = useMemo(
+    () => (filters.customer ? [] : allExternalPosts),
+    [allExternalPosts, filters.customer]
+  );
+
   const posts = useMemo(() => calendarData?.posts || [], [calendarData?.posts]);
   const comments = useMemo(() => calendarData?.comments || [], [calendarData?.comments]);
 
   // List view data
-  const listPosts = useMemo(() => listData?.posts || [], [listData?.posts]);
+  const listPosts = useMemo(() => {
+    const list = listData?.posts || [];
+    // they are not paged, so they all go on the first page
+    if (listPage !== 0 || !externalPosts.length) {
+      return list;
+    }
+
+    // like the list of the app: only the published ones can be in the past
+    const now = newDayjs();
+    return sortBy(
+      [
+        ...filterByChannels(externalPosts).filter((post) =>
+          listState === 'all'
+            ? !fromUtc(post.publishDate).isBefore(now)
+            : post.state === listStates[listState] &&
+              (listState === 'published' ||
+                !fromUtc(post.publishDate).isBefore(now))
+        ),
+        ...list,
+      ],
+      (post) => fromUtc(post.publishDate).valueOf()
+    );
+  }, [listData?.posts, externalPosts, filterByChannels, listPage, listState]);
   const listTotal = listData?.total || 0;
   const listTotalPages = Math.ceil(listTotal / 100);
 
@@ -398,12 +440,21 @@ export const CalendarWeekProvider: FC<{
 
   // every calendar cell looks for its posts in the whole list, so the dates
   // are parsed once here instead of in each cell
+  const allPosts = useMemo(
+    () =>
+      externalPosts.length
+        ? sortBy([...internalData, ...externalPosts], (post) =>
+            fromUtc(post.publishDate).valueOf()
+          )
+        : internalData,
+    [internalData, externalPosts]
+  );
   const postDates = useMemo(
     () =>
       new Map<object, dayjs.Dayjs>(
-        internalData.map((post: Post) => [post, fromUtc(post.publishDate)])
+        allPosts.map((post) => [post, fromUtc(post.publishDate)])
       ),
-    [internalData]
+    [allPosts]
   );
 
   return (
@@ -412,7 +463,7 @@ export const CalendarWeekProvider: FC<{
         trendings,
         reloadCalendarView,
         ...filters,
-        posts: calendarIsLoading ? [] : filterByChannels(internalData),
+        posts: calendarIsLoading ? [] : filterByChannels(allPosts),
         postDates,
         loading,
         integrations,

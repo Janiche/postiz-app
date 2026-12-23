@@ -31,6 +31,7 @@ import { Autopost } from '@gitroom/frontend/components/autopost/autopost';
 import { useT } from '@gitroom/react/translation/get.transation.service.client';
 import { SVGLine } from '@gitroom/frontend/components/launches/launches.component';
 import { GlobalSettings } from '@gitroom/frontend/components/settings/global.settings';
+import { ApiComponent } from '@gitroom/frontend/components/settings/api.component';
 import { AppsComponent } from '@gitroom/frontend/components/settings/apps.component';
 import { ThirdPartyComponent } from '@gitroom/frontend/components/third-parties/third-party.component';
 import { Plugs } from '@gitroom/frontend/components/plugs/plugs';
@@ -95,6 +96,9 @@ export const SettingsPopup: FC<{
       user?.role !== 'USER'
     ) {
       arr.push({ tab: 'agents', label: t('agents_dev', 'Agents / Dev') });
+    }
+    if (isGeneral && showLogout && user?.role !== 'USER') {
+      arr.push({ tab: 'api', label: t('api', 'API') });
     }
     if (user?.tier?.team_members && isGeneral && user?.role !== 'USER') {
       arr.push({ tab: 'teams', label: t('teams', 'Teams') });
@@ -231,6 +235,15 @@ export const SettingsPopup: FC<{
                 user?.role !== 'USER' && (
                   <div>
                     <PublicComponent />
+                  </div>
+                )}
+
+              {tab === 'api' &&
+                isGeneral &&
+                showLogout &&
+                user?.role !== 'USER' && (
+                  <div>
+                    <ApiComponent />
                   </div>
                 )}
 

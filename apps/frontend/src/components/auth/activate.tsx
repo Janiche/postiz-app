@@ -69,7 +69,7 @@ export function Activate() {
   return (
     <div className="flex flex-col flex-1">
       <div>
-        <h1 className="text-3xl font-bold text-start mb-4 cursor-pointer">
+        <h1 className="text-[40px] leading-[44px] font-[700] text-start mb-[16px]">
           {t('activate_your_account', 'Activate your account')}
         </h1>
       </div>
@@ -82,7 +82,7 @@ export function Activate() {
         )}
       </div>
 
-      <div className="mt-8 border-t border-fifth pt-6">
+      <div className="mt-8 border-t border-newBgLineColor pt-6">
         <h2 className="text-lg font-semibold mb-4">
           {t('didnt_receive_email', "Didn't receive the email?")}
         </h2>
@@ -101,7 +101,7 @@ export function Activate() {
             ) : (
               <Button
                 onClick={resetToForm}
-                className="rounded-[10px] !h-[52px]"
+                className="!h-[48px] font-[700]"
               >
                 {t('send_again', 'Send Again')}
               </Button>
@@ -116,7 +116,7 @@ export function Activate() {
               )}
             </div>
             <Link href="/auth/login">
-              <Button className="rounded-[10px] !h-[52px] w-full">
+              <Button className="!h-[48px] font-[700] w-full">
                 {t('go_to_login', 'Go to Login')}
               </Button>
             </Link>
@@ -130,10 +130,11 @@ export function Activate() {
                 {...form.register('email', { required: true })}
                 type="email"
                 placeholder={t('email_address', 'Email Address')}
+                className="!bg-transparent !h-[48px] !border-newSep focus-within:!border-newAccent transition-colors"
               />
               <Button
                 type="submit"
-                className="rounded-[10px] !h-[52px]"
+                className="!h-[48px] font-[700]"
                 loading={loading}
                 disabled={cooldown > 0}
               >
@@ -147,7 +148,7 @@ export function Activate() {
         {status !== 'already_activated' && (
           <p className="mt-4 text-sm text-textColor">
             {t('already_activated', 'Already activated?')}&nbsp;
-            <Link href="/auth/login" className="underline cursor-pointer">
+            <Link href="/auth/login" className="text-newTextColor font-[700] border-b-2 border-newAccent">
               {t('sign_in', 'Sign In')}
             </Link>
           </p>

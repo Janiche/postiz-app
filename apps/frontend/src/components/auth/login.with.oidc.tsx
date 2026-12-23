@@ -15,13 +15,13 @@ export const LoginWithOidc = () => {
   return (
     <>
       <div>
-        <h1 className="text-center text-3xl font-bold text-start mb-4 cursor-pointer">
+        <h1 className="text-[40px] leading-[44px] font-[700] text-start mb-[32px]">
           {t('sign_up', 'Sign Up')}
         </h1>
       </div>
       <OauthProvider />
       <div className="h-[20px] mb-[24px] mt-[24px] relative">
-        <div className="absolute w-full h-[1px] bg-fifth top-[50%] -translate-y-[50%]" />
+        <div className="absolute w-full h-[1px] bg-newBgLineColor top-[50%] -translate-y-[50%]" />
         <div
           className={`absolute z-[1] justify-center items-center w-full start-0 top-0 flex`}
         />

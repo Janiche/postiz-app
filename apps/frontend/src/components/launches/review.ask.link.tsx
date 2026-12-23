@@ -61,7 +61,7 @@ export const ReviewAskLink: FC<{ action: string }> = ({ action }) => {
               type="button"
               disabled={sending}
               onClick={send}
-              className="h-[36px] px-[12px] rounded-[8px] bg-btnPrimary text-white text-[13px] font-[500] disabled:opacity-50"
+              className="h-[36px] px-[12px] rounded-[8px] bg-btnPrimary text-btnPrimaryText text-[13px] font-[500] disabled:opacity-50"
             >
               {t('review_ask_stop_button', "Don't ask me again")}
             </button>

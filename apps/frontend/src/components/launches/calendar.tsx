@@ -51,6 +51,7 @@ import {
 import { extend } from 'dayjs';
 import { isUSCitizen } from './helpers/isuscitizen.utils';
 import { StatisticsModal } from '@gitroom/frontend/components/launches/statistics';
+import { ExternalPostItem } from '@gitroom/frontend/components/launches/external.post';
 import { MissingReleaseModal } from '@gitroom/frontend/components/launches/missing-release.modal';
 import { useT } from '@gitroom/react/translation/get.transation.service.client';
 import i18next from 'i18next';
@@ -103,7 +104,7 @@ export const hours = Array.from(
 
 // The current time badge at the start of the now line
 const NowTime: FC<{ time: string }> = ({ time }) => (
-  <div className="rounded-[6px] bg-newTableTextFocused px-[6px] text-[12px] leading-[20px] font-[500] text-black whitespace-nowrap">
+  <div className="rounded-[6px] bg-ai px-[6px] text-[12px] leading-[20px] font-[500] text-white whitespace-nowrap">
     {time}
   </div>
 );
@@ -412,14 +413,18 @@ const slotDate = (startDate: string, time: number) =>
 const DaySlotColumn: FC<{ option: any[]; startDate: string }> = memo(
   ({ option, startDate }) => {
     const calendar = useCalendar();
+    const slotIntegrations = uniqBy(
+      option.flatMap((p) => p.integration),
+      (p) => p.id
+    );
     return (
       <CalendarContext.Provider
         value={{
           ...calendar,
-          integrations: uniqBy(
-            option.flatMap((p) => p.integration),
-            (p) => p.id
-          ),
+          // a slot with only external posts has no channel of its own
+          integrations: slotIntegrations.length
+            ? slotIntegrations
+            : calendar.integrations,
         }}
       >
         <CalendarColumn getDate={slotDate(startDate, option[0].time)} />
@@ -735,25 +740,34 @@ export const ListView = () => {
               {newDayjs(dateKey).format(isUSCitizen() ? 'dddd, MMMM D, YYYY' : 'dddd, D MMMM YYYY')}
             </div>
             <div className="flex flex-col gap-[10px] mb-[20px] px-[10px]">
-              {datePosts.map((post) => (
-                <CalendarItem
-                  key={post.id}
-                  display="day"
-                  isBeforeNow={false}
-                  date={fromUtc(post.publishDate)}
-                  state={post.state}
-                  statistics={openStatistics(post.id)}
-                  missingRelease={openMissingRelease(post.id)}
-                  openPost={openPost(post)}
-                  editPost={editPost(post, false)}
-                  duplicatePost={editPost(post, true)}
-                  copyDebugJson={user?.isSuperAdmin ? copyDebugJson(post) : undefined}
-                  post={post}
-                  integrations={integrations}
-                  deletePost={deletePost(post)}
-                  showTime={true}
-                />
-              ))}
+              {datePosts.map((post) =>
+                post.external ? (
+                  <ExternalPostItem
+                    key={post.id}
+                    display="day"
+                    post={post}
+                    showTime={true}
+                  />
+                ) : (
+                  <CalendarItem
+                    key={post.id}
+                    display="day"
+                    isBeforeNow={false}
+                    date={fromUtc(post.publishDate)}
+                    state={post.state}
+                    statistics={openStatistics(post.id)}
+                    missingRelease={openMissingRelease(post.id)}
+                    openPost={openPost(post)}
+                    editPost={editPost(post, false)}
+                    duplicatePost={editPost(post, true)}
+                    copyDebugJson={user?.isSuperAdmin ? copyDebugJson(post) : undefined}
+                    post={post}
+                    integrations={integrations}
+                    deletePost={deletePost(post)}
+                    showTime={true}
+                  />
+                )
+              )}
             </div>
           </Fragment>
         ))}
@@ -1036,7 +1050,7 @@ export const CalendarColumn: FC<{
             className={clsx(
               'h-[24px] min-w-[24px] px-[5px] mobile:h-[20px] mobile:min-w-[20px] mobile:px-[4px] rounded-[6px] flex items-center justify-center',
               getDate.isSame(currentHour, 'day') &&
-                'bg-newTableTextFocused text-black font-[600]'
+                'bg-ai text-white font-[600]'
             )}
           >
             {getDate.date()}
@@ -1047,7 +1061,7 @@ export const CalendarColumn: FC<{
         className={clsx(
           'relative flex flex-col flex-1 text-white rounded-[8px] min-h-[70px]',
           display === 'month' && 'mobile:min-h-[44px]',
-          canDrop && 'border border-[#612BD3]'
+          canDrop && 'border border-newAccent'
         )}
       >
         <div
@@ -1077,21 +1091,28 @@ export const CalendarColumn: FC<{
                   display === 'month' && 'mobile:p-0'
                 )}
               >
-                <CalendarItem
-                  display={display as 'day' | 'week' | 'month'}
-                  isBeforeNow={isBeforeNow}
-                  date={getDate}
-                  state={post.state}
-                  statistics={openStatistics(post.id)}
-                  missingRelease={openMissingRelease(post.id)}
-                  openPost={openPost(post)}
-                  editPost={editPost(post, false)}
-                  duplicatePost={editPost(post, true)}
-                  copyDebugJson={user?.isSuperAdmin ? copyDebugJson(post) : undefined}
-                  post={post}
-                  integrations={integrations}
-                  deletePost={deletePost(post)}
-                />
+                {post.external ? (
+                  <ExternalPostItem
+                    display={display as 'day' | 'week' | 'month'}
+                    post={post}
+                  />
+                ) : (
+                  <CalendarItem
+                    display={display as 'day' | 'week' | 'month'}
+                    isBeforeNow={isBeforeNow}
+                    date={getDate}
+                    state={post.state}
+                    statistics={openStatistics(post.id)}
+                    missingRelease={openMissingRelease(post.id)}
+                    openPost={openPost(post)}
+                    editPost={editPost(post, false)}
+                    duplicatePost={editPost(post, true)}
+                    copyDebugJson={user?.isSuperAdmin ? copyDebugJson(post) : undefined}
+                    post={post}
+                    integrations={integrations}
+                    deletePost={deletePost(post)}
+                  />
+                )}
               </div>
             </div>
           ))}
@@ -1142,7 +1163,7 @@ export const CalendarColumn: FC<{
               {display !== 'day' && (
                 <div
                   className={clsx(
-                    'group hover:before:h-[30px] w-full h-full rounded-[10px] flex justify-center items-center text-white'
+                    'group hover:before:h-[30px] w-full h-full rounded-[10px] flex justify-center items-center text-btnPrimaryText'
                   )}
                 >
                   {/* z-[16]: above the now line (z-[15]), under the sticky day headers (z-[20]) */}
@@ -1311,7 +1332,7 @@ export const CalendarItem: FC<{
       )}
       <div
         className={clsx(
-          'text-white text-[11px] max-h-[24px] h-[24px] min-h-[24px] w-full rounded-tr-[10px] rounded-tl-[10px] flex items-center justify-center gap-[6px] px-[5px] bg-btnPrimary',
+          'text-white text-[11px] max-h-[24px] h-[24px] min-h-[24px] w-full rounded-tr-[10px] rounded-tl-[10px] flex items-center justify-center gap-[6px] px-[5px] bg-menuDots',
           display === 'month' && 'mobile:hidden'
         )}
         style={{

@@ -21,6 +21,7 @@ export class ThirdPartyRepository {
     return this._thirdParty.model.thirdParty.update({
       where: { id, organizationId: org },
       data: { deletedAt: new Date() },
+      select: { id: true },
     });
   }
 

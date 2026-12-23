@@ -29,6 +29,7 @@ import { GetPostsDto } from '@gitroom/nestjs-libraries/dtos/posts/get.posts.dto'
 import { ChangePostStatusDto } from '@gitroom/nestjs-libraries/dtos/posts/change.post.status.dto';
 import { UpdatePostSettingsDto } from '@gitroom/nestjs-libraries/dtos/posts/update.post.settings.dto';
 import { UpdatePostAttachmentsDto } from '@gitroom/nestjs-libraries/dtos/posts/update.post.attachments.dto';
+import { PostScoresDto } from '@gitroom/nestjs-libraries/dtos/posts/post.scores.dto';
 import {
   AuthorizationActions,
   Sections,
@@ -692,6 +693,25 @@ export class PublicIntegrationsController {
       body.attachments,
       'API'
     );
+  }
+
+  @Get('/posts/:id/scores')
+  async getPostScores(
+    @GetOrgFromRequest() org: Organization,
+    @Param('id') id: string
+  ) {
+    Sentry.metrics.count('public_api-request', 1);
+    return this._postsService.getScores(org.id, id);
+  }
+
+  @Put('/posts/:id/scores')
+  async setPostScores(
+    @GetOrgFromRequest() org: Organization,
+    @Param('id') id: string,
+    @Body() body: PostScoresDto
+  ) {
+    Sentry.metrics.count('public_api-request', 1);
+    return this._postsService.setScores(org.id, id, body);
   }
 
   @Put('/posts/:id/status')

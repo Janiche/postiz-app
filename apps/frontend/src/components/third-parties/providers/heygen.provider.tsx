@@ -15,6 +15,8 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { object, string } from 'zod';
 import { Select } from '@gitroom/react/form/select';
 import { LoadingComponent } from '@gitroom/frontend/components/layout/loading';
+import { TranslatedLabel } from '@gitroom/react/translation/translated-label';
+import { useT } from '@gitroom/react/translation/get.transation.service.client';
 
 const aspectRatio = [
   { key: 'portrait', value: 'Portrait' },
@@ -97,6 +99,7 @@ const SelectVoiceComponent: FC<{
 
 const HeygenProviderComponent = () => {
   const thirdParty = useThirdParty();
+  const t = useT();
   const load = useThirdPartyFunction('EVERYTIME');
   const { data } = useThirdPartyFunctionSWR('LOAD_ONCE', 'avatars');
   const { data: voices } = useThirdPartyFunctionSWR('LOAD_ONCE', 'voices');
@@ -127,7 +130,7 @@ const HeygenProviderComponent = () => {
 
   const generateVoice = useCallback(async () => {
     if (
-      !(await deleteDialog('Are you sure? it will delete the current text'))
+      !(await deleteDialog(t('heygen_replace_text_confirm', 'Are you sure? it will delete the current text')))
     ) {
       return;
     }
@@ -159,11 +162,11 @@ const HeygenProviderComponent = () => {
     <div>
       {form.formState.isSubmitting && (
         <div className="fixed left-0 top-0 w-full leading-[50px] pt-[200px] h-screen bg-black/90 z-50 flex flex-col justify-center items-center text-center text-3xl">
-          Grab a coffee and relax, this may take a while...
+          {t('heygen_wait', 'Grab a coffee and relax, this may take a while...')}
           <br />
-          You can also track the progress directly in HeyGen Dashboard.
+          {t('heygen_track_progress', 'You can also track the progress directly in HeyGen Dashboard.')}
           <br />
-          DO NOT CLOSE THIS WINDOW!
+          {t('heygen_do_not_close', 'DO NOT CLOSE THIS WINDOW!')}
           <br />
           <LoadingComponent width={200} height={200} />
         </div>
@@ -175,33 +178,33 @@ const HeygenProviderComponent = () => {
           className="w-full flex flex-col"
         >
           <Select label="Aspect Ratio" {...form.register('aspect_ratio')}>
-            <option value="">--SELECT--</option>
+            <option value="">{t('select_1', '--Select--')}</option>
             {aspectRatio.map((p) => (
               <option key={p.key} value={p.key}>
-                {p.value}
+                <TranslatedLabel label={p.value} />
               </option>
             ))}
           </Select>
 
           <Select label="Generate Captions" {...form.register('captions')}>
-            <option value="">--SELECT--</option>
+            <option value="">{t('select_1', '--Select--')}</option>
             {generateCaptions.map((p) => (
               <option key={p.key} value={p.key}>
-                {p.value}
+                <TranslatedLabel label={p.value} />
               </option>
             ))}
           </Select>
 
-          <div className="text-lg mb-3">Voice to generate</div>
+          <div className="text-lg mb-3">{t('heygen_voice_to_generate', 'Voice to generate')}</div>
           {!hideVoiceGenerator && (
             <Button onClick={generateVoice} loading={voiceLoading}>
-              Generate Voice From My Post Text
+              {t('heygen_generate_voice', 'Generate Voice From My Post Text')}
             </Button>
           )}
           <Textarea label="" {...form.register('voice')} />
           {!!data?.length && (
             <>
-              <div className="text-lg my-3">Select Avatar</div>
+              <div className="text-lg my-3">{t('heygen_select_avatar', 'Select Avatar')}</div>
               <SelectAvatarComponent
                 avatarList={data.map((p: any) => ({
                   avatar_id: p.avatar_id || p.id,
@@ -226,7 +229,7 @@ const HeygenProviderComponent = () => {
 
           {!!voices?.length && (
             <>
-              <div className="text-lg my-3">Select Voice</div>
+              <div className="text-lg my-3">{t('heygen_select_voice', 'Select Voice')}</div>
               <SelectVoiceComponent
                 voiceList={voices}
                 onChange={(id: string) => form.setValue('selectedVoice', id)}
@@ -237,7 +240,7 @@ const HeygenProviderComponent = () => {
             </>
           )}
 
-          <Button type="submit">Generate Video</Button>
+          <Button type="submit">{t('heygen_generate_video', 'Generate Video')}</Button>
         </form>
       </FormProvider>
     </div>

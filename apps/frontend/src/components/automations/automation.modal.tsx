@@ -64,7 +64,7 @@ const Section: FC<{
   return (
     <section className="flex flex-col gap-[12px] p-[16px] bg-newTableHeader border border-newTableBorder rounded-[12px]">
       <div className="flex items-center gap-[10px]">
-        <div className="w-[24px] h-[24px] shrink-0 rounded-full bg-btnPrimary text-white text-[12px] font-[600] flex items-center justify-center">
+        <div className="w-[24px] h-[24px] shrink-0 rounded-full bg-btnPrimary text-btnPrimaryText text-[12px] font-[600] flex items-center justify-center">
           {step}
         </div>
         <h3 className="text-[16px] font-[600]">{title}</h3>
@@ -685,7 +685,7 @@ export const AutomationModal: FC<{
                   title={t('scope_channels_title', 'Every post of a channel')}
                   description={t(
                     'scope_channels_description',
-                    'Also posts published outside Postiz'
+                    'Also posts published outside Nowhen Archive'
                   )}
                 />
               </div>

@@ -246,7 +246,7 @@ const CommentComposer: FC<{
         onSubmit={form.handleSubmit(submit)}
       >
         {!!anchor && (
-          <div className="flex items-start gap-[8px] border-s-[3px] border-btnPrimary ps-[8px] text-[12px] text-textItemBlur">
+          <div className="flex items-start gap-[8px] border-s-[3px] border-newAccent ps-[8px] text-[12px] text-textItemBlur">
             <div className="flex-1 italic truncate">{anchor.quote}</div>
             <button
               type="button"
@@ -378,7 +378,7 @@ const ThreadCard: FC<{
         'flex flex-col gap-[8px] rounded-[8px] border p-[12px] transition-colors',
         resolved && 'opacity-50',
         flash || hoveredThread === comment.id || activeThread?.id === comment.id
-          ? 'border-btnPrimary'
+          ? 'border-newAccent'
           : 'border-newTableBorder'
       )}
     >
@@ -397,7 +397,7 @@ const ThreadCard: FC<{
       {!!comment.anchorQuote && (
         <div
           className={clsx(
-            'border-s-[3px] border-btnPrimary ps-[8px] text-[12px] italic text-textItemBlur truncate',
+            'border-s-[3px] border-newAccent ps-[8px] text-[12px] italic text-textItemBlur truncate',
             anchored && !resolved && 'cursor-pointer hover:text-newTextColor'
           )}
           onClick={() =>

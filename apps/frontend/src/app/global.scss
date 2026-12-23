@@ -31,7 +31,7 @@ body * {
   z-index: 10000;
 }
 .box:after {
-  border-radius: 50px;
+  border-radius: 0;
   width: 100%;
   height: 100%;
   left: 0;
@@ -105,7 +105,7 @@ body * {
   font-size: 14px;
   background-color: var(--new-bgColorInner);
   height: 42px;
-  border-radius: 8px;
+  border-radius: 0;
   /* shared font styles */
   line-height: 1.2;
   /* clicking anywhere will focus the input */
@@ -161,7 +161,7 @@ body * {
   margin: 0 0.25rem 0 0;
   padding: 0.15rem 0.5rem;
   border: 0;
-  border-radius: 3px;
+  border-radius: 0;
   @apply bg-seventh;
   /* match the font styles */
   font-size: inherit;
@@ -237,7 +237,7 @@ body * {
   max-height: 12.5rem;
   overflow-y: auto;
   @apply bg-input border border-customColor54;
-  border-radius: 6px;
+  border-radius: 0;
   box-shadow: rgba(0, 0, 0, 0.1) 0 10px 15px -4px,
     rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
 }
@@ -281,9 +281,7 @@ body * {
   @apply bg-input #{!important};
   border: 0 !important;
   box-shadow: none !important;
-  border-radius: 8px !important;
-  border-bottom-left-radius: 0 !important;
-  border-bottom-right-radius: 0 !important;
+  border-radius: 0 !important;
 }
 
 .w-md-editor-toolbar {
@@ -379,7 +377,7 @@ body * {
 .uppy-ProgressBar-inner {
   @apply bg-customColor51;
   height: 25px;
-  border-radius: 4px;
+  border-radius: 0;
 }
 
 .uppy-ProgressBar-percentage {
@@ -467,7 +465,7 @@ div div .set-font-family {
   min-width: 150px;
   text-align: left;
   border-width: 1px;
-  border-radius: 8px;
+  border-radius: 0;
   border-color: var(--new-table-border);
   font-size: 14px;
 }
@@ -617,18 +615,18 @@ html[dir='rtl'] [dir='ltr'] {
 
 .ProseMirror .mention {
   font-weight: bold;
-  color: #ae8afc;
+  color: rgb(var(--new-accent));
 }
 
 .ProseMirror img:not(.ProseMirror-separator) {
   max-height: 300px;
   margin: 16px 0;
-  border-radius: 6px;
+  border-radius: 0;
   cursor: grab;
 }
 
 .ProseMirror img.ProseMirror-selectednode {
-  outline: 2px solid var(--new-btn-primary);
+  outline: 2px solid rgb(var(--new-accent));
 }
 
 .ProseMirror ul,
@@ -701,7 +699,7 @@ html[dir='rtl'] [dir='ltr'] {
 .mantine-Modal-modal {
   padding: 0;
   @apply bg-newBgColorInner;
-  border-radius: 24px;
+  border-radius: 0;
 }
 
 .mantine-Overlay-root {
@@ -712,7 +710,7 @@ html[dir='rtl'] [dir='ltr'] {
   @apply shadow-menu;
   background: var(--new-bgColorInner);
   border: 1px solid var(--new-bgLineColor);
-  border-radius: 18px;
+  border-radius: 0;
   display: flex;
   flex-direction: column;
   overflow: auto;
@@ -745,9 +743,9 @@ html[dir='rtl'] [dir='ltr'] {
 
   .mention {
     background-color: var(--purple-light);
-    border-radius: 0.4rem;
+    border-radius: 0;
     box-decoration-break: clone;
-    color: #ae8afc;
+    color: rgb(var(--new-accent));
     &::after {
       content: '\200B';
     }
@@ -804,12 +802,25 @@ html[dir='rtl'] [dir='ltr'] {
 }
 
 .blackGradBottomBg {
-  background: linear-gradient(180deg, #0e0e0e 0%, rgba(14, 14, 14, 0) 100%);
+  background: linear-gradient(180deg, #0a0a0b 0%, rgba(10, 10, 11, 0) 100%);
   rotate: 180deg;
 }
 
 .blackGradTopBg {
-  background: linear-gradient(180deg, #0e0e0e 0%, rgba(14, 14, 14, 0) 100%);
+  background: linear-gradient(180deg, #0a0a0b 0%, rgba(10, 10, 11, 0) 100%);
+}
+
+input:-webkit-autofill {
+  -webkit-text-fill-color: rgb(var(--new-textColor));
+  box-shadow: 0 0 0 1000px var(--new-bgColorInner) inset;
+  caret-color: rgb(var(--new-textColor));
+}
+
+/* square corners, but for circles and the previews that imitate a network */
+[class*='rounded-']:where(
+    :not([class*='rounded-full'], .border-borderPreview, .border-borderPreview *)
+  ) {
+  border-radius: 0;
 }
 
 .billing-form input {
@@ -823,7 +834,7 @@ html[dir='rtl'] [dir='ltr'] {
 }
 
 .menu-shadow {
-  border-radius: 12px;
+  border-radius: 0;
   box-shadow: 0 8px 30px 0 rgba(0, 0, 0, 0.5);
 }
 
@@ -864,7 +875,7 @@ html[dir='rtl'] [dir='ltr'] {
 
 .forceChange .changeColor {
   background: var(--new-btn-primary) !important;
-  color: #fff !important;
+  color: var(--new-btn-primary-text) !important;
 }
 
 .text-shadow-tags {

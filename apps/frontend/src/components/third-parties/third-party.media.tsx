@@ -59,6 +59,7 @@ export const ThirdPartyPopup: FC<{
   }[];
 }> = (props) => {
   const { closeModal, thirdParties, allData, onChange } = props;
+  const t = useT();
   const [thirdParty, setThirdParty] = useState<any>(null);
   const refNew = useRef(null);
 
@@ -117,7 +118,7 @@ export const ThirdPartyPopup: FC<{
                 {p.description}
               </div>
               <div className="w-full flex">
-                <Button className="w-full">Use</Button>
+                <Button className="w-full">{t('use', 'Use')}</Button>
               </div>
             </div>
           ))}
@@ -130,7 +131,7 @@ export const ThirdPartyPopup: FC<{
               className="cursor-pointer float-left"
               onClick={() => setThirdParty(null)}
             >
-              {'<'} Back
+              {'<'} {t('back', 'Back')}
             </div>
           </div>
           <ThirdPartyContext.Provider
@@ -166,14 +167,19 @@ export const ThirdPartyMedia: FC<{
     );
   }, []);
 
-  const { data, isLoading, mutate } = useSWR('third-party', thirdParties, {
-    revalidateOnFocus: false,
-    revalidateOnReconnect: false,
-    revalidateIfStale: false,
-    revalidateOnMount: true,
-    refreshWhenHidden: false,
-    refreshWhenOffline: false,
-  });
+  // its own key: the integrations page keeps the whole list under 'third-party'
+  const { data, isLoading, mutate } = useSWR(
+    'third-party-media',
+    thirdParties,
+    {
+      revalidateOnFocus: false,
+      revalidateOnReconnect: false,
+      revalidateIfStale: false,
+      revalidateOnMount: true,
+      refreshWhenHidden: false,
+      refreshWhenOffline: false,
+    }
+  );
 
   if (isLoading || !data.length) {
     return null;

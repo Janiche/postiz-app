@@ -361,6 +361,13 @@ export class TiktokBusinessProvider
     };
   }
 
+  isConfigured() {
+    return (
+      !!process.env.TIKTOK_BUSINESS_CLIENT_ID &&
+      !!process.env.TIKTOK_BUSINESS_CLIENT_SECRET
+    );
+  }
+
   async generateAuthUrl() {
     const state = makeSecureId(16);
 

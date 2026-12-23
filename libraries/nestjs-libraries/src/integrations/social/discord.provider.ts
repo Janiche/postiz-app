@@ -63,6 +63,14 @@ export class DiscordProvider extends SocialAbstract implements SocialProvider {
       username: '',
     };
   }
+  isConfigured() {
+    return (
+      !!process.env.DISCORD_CLIENT_ID &&
+      !!process.env.DISCORD_CLIENT_SECRET &&
+      !!process.env.DISCORD_BOT_TOKEN_ID
+    );
+  }
+
   async generateAuthUrl() {
     const state = makeSecureId(6);
     return {

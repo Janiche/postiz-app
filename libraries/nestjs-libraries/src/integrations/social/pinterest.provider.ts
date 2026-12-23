@@ -216,6 +216,13 @@ export class PinterestProvider
     };
   }
 
+  isConfigured() {
+    return (
+      !!process.env.PINTEREST_CLIENT_ID &&
+      !!process.env.PINTEREST_CLIENT_SECRET
+    );
+  }
+
   async generateAuthUrl() {
     const state = makeSecureId(6);
     return {

@@ -118,7 +118,7 @@ export const TelegramProvider: FC<Web3ProviderInterface> = (props) => {
   }, []);
   const copyText = useCallback(() => {
     copy(`/connect ${word.current}`);
-    toaster.show('Copied to clipboard', 'success');
+    toaster.show(t('copied_to_clipboard', 'Copied to clipboard'), 'success');
   }, []);
   useEffect(() => {
     return () => {
@@ -144,7 +144,7 @@ export const TelegramProvider: FC<Web3ProviderInterface> = (props) => {
                   className={clsx(
                     'flex-1 cursor-pointer h-[40px] text-[14px] font-[500] border-b-[2px] transition-colors',
                     tab === m
-                      ? 'border-[#612BD3] text-textColor'
+                      ? 'border-newAccent text-textColor'
                       : 'border-transparent text-textColor opacity-60 hover:opacity-100'
                   )}
                   onClick={() => setTab(m)}

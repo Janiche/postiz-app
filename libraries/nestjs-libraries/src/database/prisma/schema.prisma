@@ -824,6 +824,26 @@ model ThirdParty {
   @@index([deletedAt])
 }
 
+// Scores another tool gave a post (e.g. a 0-100 grade of its hook), only
+// shown next to it. organizationId and postId are plain columns without a
+// foreign key, so adding the table never locks the posts table
+model PostScore {
+  id             String   @id @default(uuid())
+  organizationId String
+  postId         String
+  source         String
+  label          String
+  value          Float
+  max            Float
+  min            Float?
+  position       Int      @default(0)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@unique([postId, source, label])
+  @@index([organizationId, postId])
+}
+
 model Errors {
   id             String       @id @default(uuid())
   message        String

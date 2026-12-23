@@ -48,7 +48,7 @@ export const Button: FC<
       className={clsx(
         (props.disabled || loading) && 'opacity-50 pointer-events-none',
         `${
-          secondary ? 'bg-third' : 'bg-forth text-white'
+          secondary ? 'bg-third' : 'bg-btnPrimary text-btnPrimaryText'
         } px-[24px] h-[40px] cursor-pointer items-center justify-center flex relative`,
         props?.className
       )}
@@ -57,7 +57,7 @@ export const Button: FC<
         <div className="absolute inset-0 flex items-center justify-center">
           <ReactLoading
             type="spin"
-            color="#fff"
+            color="currentColor"
             width={height! / 2}
             height={height! / 2}
           />

@@ -345,7 +345,7 @@ const EmptyState: FC<{ start: (draft?: AutomationDraft) => void }> = (
   const templates = useTemplates();
   const steps = [
     t('empty_step_1', 'Someone comments a keyword on your post'),
-    t('empty_step_2', 'Postiz replies under the comment'),
+    t('empty_step_2', 'Nowhen Archive replies under the comment'),
     t('empty_step_3', 'They get your private message with the link'),
   ];
 
@@ -368,7 +368,7 @@ const EmptyState: FC<{ start: (draft?: AutomationDraft) => void }> = (
             key={step}
             className="flex-1 flex items-center gap-[10px] text-start p-[12px] rounded-[12px] bg-newTableHeader border border-newTableBorder"
           >
-            <span className="w-[24px] h-[24px] shrink-0 rounded-full bg-btnPrimary text-white text-[12px] font-[600] flex items-center justify-center">
+            <span className="w-[24px] h-[24px] shrink-0 rounded-full bg-btnPrimary text-btnPrimaryText text-[12px] font-[600] flex items-center justify-center">
               {index + 1}
             </span>
             <span className="text-[13px]">{step}</span>
@@ -450,7 +450,7 @@ const ReconnectBanner: FC<{
   return (
     <div
       role="status"
-      className="flex flex-col gap-[12px] p-[16px] rounded-[12px] bg-newTableHeader border border-newTableBorder border-s-[3px] border-s-btnPrimary"
+      className="flex flex-col gap-[12px] p-[16px] rounded-[12px] bg-newTableHeader border border-newTableBorder border-s-[3px] border-s-newAccent"
     >
       <div className="flex flex-col gap-[2px]">
         <div className="text-[14px] font-[600]">
@@ -486,7 +486,7 @@ const ReconnectBanner: FC<{
             <button
               type="button"
               onClick={reconnect(channel)}
-              className="h-[32px] px-[12px] rounded-full bg-btnPrimary text-white text-[13px] font-[500]"
+              className="h-[32px] px-[12px] rounded-full bg-btnPrimary text-btnPrimaryText text-[13px] font-[500]"
             >
               {t('reconnect', 'Reconnect')}
             </button>

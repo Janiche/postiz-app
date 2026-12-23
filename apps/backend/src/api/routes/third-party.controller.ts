@@ -38,17 +38,22 @@ export class ThirdPartyController {
         await this._thirdPartyManager.getAllThirdPartiesByOrganization(
           organization.id
         )
-      ).map((thirdParty) => {
-        const { description, fields, position, title, identifier } =
-          this._thirdPartyManager.getThirdPartyByName(thirdParty.identifier);
-        return {
-          ...thirdParty,
-          title,
-          position,
-          fields,
-          description,
-        };
-      })
+      )
+        // a provider removed since can't be shown or used
+        .filter((thirdParty) =>
+          this._thirdPartyManager.getThirdPartyByName(thirdParty.identifier)
+        )
+        .map((thirdParty) => {
+          const { description, fields, position, title } =
+            this._thirdPartyManager.getThirdPartyByName(thirdParty.identifier)!;
+          return {
+            ...thirdParty,
+            title,
+            position,
+            fields,
+            description,
+          };
+        })
     );
   }
 

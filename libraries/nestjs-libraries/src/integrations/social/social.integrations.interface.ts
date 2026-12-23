@@ -85,6 +85,7 @@ export interface AnalyticsData {
   notDaily?: boolean; // The points are not one per day (e.g. a start and an end value): the period total is shown, never charted
   aggregation?: 'sum' | 'average' | 'latest'; // How the daily points make the period value: sum (default), average (daily unique counts like reach) or latest (levels like total followers)
   breakdowns?: AnalyticsBreakdown[]; // The metric split by a dimension (content type, reaction...), shown inside its card
+  curve?: Array<{ position: number; total: string }>; // The metric along the length of a video, position 0-1 (audience retention), shown as its own chart
   total?: string; // The period value, set by the analytics service from data and aggregation
   previous?: { total: string; from: string; to: string }; // The same metric over the previous period of the same length, when the provider loads it
 }
@@ -237,6 +238,9 @@ export interface SocialProvider
   ): Promise<PendingCheckResponse>;
   isWeb3?: boolean;
   isChromeExtension?: boolean;
+  // false while the keys of the app it connects with are missing. Without it,
+  // the provider needs none
+  isConfigured?: () => boolean;
   extensionCookies?: { name: string; domain: string }[];
   editor: 'none' | 'normal' | 'markdown' | 'html';
   inlineImages?: (settings?: any) => boolean;

@@ -50,9 +50,9 @@ export function ForgotReturn({ token }: { token: string }) {
   };
   return (
     <FormProvider {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)}>
+      <form className="flex-1" onSubmit={form.handleSubmit(onSubmit)}>
         <div>
-          <h1 className="text-3xl font-bold text-start mb-4 cursor-pointer">
+          <h1 className="text-[40px] leading-[44px] font-[700] text-start mb-[32px]">
             {t('forgot_password_1', 'Forgot Password')}
           </h1>
         </div>
@@ -65,6 +65,7 @@ export function ForgotReturn({ token }: { token: string }) {
                 {...form.register('password')}
                 type="password"
                 placeholder={t('label_password', 'Password')}
+                className="!bg-transparent !h-[48px] !border-newSep focus-within:!border-newAccent transition-colors"
               />
               <Input
                 label="Repeat Password"
@@ -72,16 +73,17 @@ export function ForgotReturn({ token }: { token: string }) {
                 {...form.register('repeatPassword')}
                 type="password"
                 placeholder={t('label_repeat_password', 'Repeat Password')}
+                className="!bg-transparent !h-[48px] !border-newSep focus-within:!border-newAccent transition-colors"
               />
             </div>
-            <div className="text-center mt-6">
+            <div className="mt-[8px]">
               <div className="w-full flex">
-                <Button type="submit" className="flex-1" loading={loading}>
+                <Button type="submit" className="flex-1 !h-[48px] font-[700]" loading={loading}>
                   {t('change_password', 'Change Password')}
                 </Button>
               </div>
               <p className="mt-4 text-sm">
-                <Link href="/auth/login" className="underline cursor-pointer">
+                <Link href="/auth/login" className="text-newTableText hover:text-newTextColor transition-colors">
                   {t('go_back_to_login', 'Go back to login')}
                 </Link>
               </p>
@@ -89,14 +91,14 @@ export function ForgotReturn({ token }: { token: string }) {
           </>
         ) : (
           <>
-            <div className="text-start mt-6">
+            <div className="text-start">
               {t(
                 'we_successfully_reset_your_password_you_can_now_login_with_your',
                 'We successfully reset your password. You can now login with your'
               )}
             </div>
             <p className="mt-4 text-sm">
-              <Link href="/auth/login" className="underline cursor-pointer">
+              <Link href="/auth/login" className="text-newTableText hover:text-newTextColor transition-colors">
                 {t('go_back_to_login', 'Go back to login')}
               </Link>
             </p>

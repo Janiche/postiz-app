@@ -206,7 +206,8 @@ export const ImportDebugPostModal: FC<{ close: () => void }> = ({ close }) => {
               <div className="text-[13px] text-red-400">
                 {t(
                   'no_matching_integrations',
-                  `No ${parsed._debug.providerIdentifier} integrations found. Add one first.`
+                  `No ${parsed._debug.providerIdentifier} integrations found. Add one first.`,
+                  { provider: parsed._debug.providerIdentifier, interpolation: { escapeValue: false } }
                 )}
               </div>
             ) : (
@@ -217,7 +218,7 @@ export const ImportDebugPostModal: FC<{ close: () => void }> = ({ close }) => {
                     className={clsx(
                       'flex items-center gap-[10px] p-[10px] rounded-[8px] border cursor-pointer transition-all',
                       selectedIntegrationId === integration.id
-                        ? 'border-forth bg-forth/10'
+                        ? 'border-newAccent bg-newAccent/10'
                         : 'border-tableBorder hover:border-textColor/30'
                     )}
                     onClick={() => setSelectedIntegrationId(integration.id)}

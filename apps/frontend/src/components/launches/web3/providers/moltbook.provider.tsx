@@ -25,7 +25,7 @@ export const MoltbookProvider: FC<Web3ProviderInterface> = (props) => {
 
   const register = async () => {
     if (!agentName.trim()) {
-      toaster.show('Please enter an agent name', 'warning');
+      toaster.show(t('enter_agent_name', 'Please enter an agent name'), 'warning');
       return;
     }
 
@@ -37,7 +37,7 @@ export const MoltbookProvider: FC<Web3ProviderInterface> = (props) => {
         method: 'POST',
         body: JSON.stringify({
           name: agentName.trim(),
-          description: agentDescription.trim() || 'Postiz social media scheduler',
+          description: agentDescription.trim() || 'Nowhen Archive social media scheduler',
         }),
       });
 
@@ -55,7 +55,7 @@ export const MoltbookProvider: FC<Web3ProviderInterface> = (props) => {
 
       pollForClaim(data.apiKey);
     } catch (err) {
-      setError('Failed to register agent');
+      setError(t('register_agent_failed', 'Failed to register agent'));
       setStep('error');
     }
   };
@@ -82,7 +82,7 @@ export const MoltbookProvider: FC<Web3ProviderInterface> = (props) => {
 
   const copyClaimUrl = useCallback(() => {
     copy(claimUrl);
-    toaster.show('Claim URL copied to clipboard', 'success');
+    toaster.show(t('claim_url_copied', 'Claim URL copied to clipboard'), 'success');
   }, [claimUrl, toaster]);
 
   useEffect(() => {
@@ -105,7 +105,7 @@ export const MoltbookProvider: FC<Web3ProviderInterface> = (props) => {
               name="agentName"
               disableForm={true}
               onChange={(e) => setAgentName(e.target.value)}
-              placeholder="MyPostizAgent"
+              placeholder="MyNowhenAgent"
             />
             <Input
               label={t('description_optional', 'Description (optional)')}

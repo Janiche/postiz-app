@@ -54,6 +54,10 @@ export class TwitchProvider extends SocialAbstract implements SocialProvider {
     };
   }
 
+  isConfigured() {
+    return !!process.env.TWITCH_CLIENT_ID && !!process.env.TWITCH_CLIENT_SECRET;
+  }
+
   async generateAuthUrl() {
     const state = makeSecureId(32);
 

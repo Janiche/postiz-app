@@ -250,7 +250,7 @@ const ApplyCouponModal: FC<{ close: () => void }> = ({ close }) => {
                 <Button
                   onClick={handleCancelCoupon}
                   loading={cancelling}
-                  className="!bg-red-700 rounded-[4px] !h-[24px] !px-[10px] text-[12px]"
+                  className="!bg-red-700 !text-white rounded-[4px] !h-[24px] !px-[10px] text-[12px]"
                 >
                   {t('cancel', 'Cancel')}
                 </Button>
@@ -314,7 +314,7 @@ const ApplyCouponModal: FC<{ close: () => void }> = ({ close }) => {
               <Button
                 onClick={handleApply}
                 loading={applying}
-                className="!bg-blue-700 rounded-[4px]"
+                className="!bg-blue-700 !text-white rounded-[4px]"
               >
                 {t('apply', 'Apply')}
               </Button>
@@ -363,7 +363,8 @@ const ChargesModal: FC<{ close: () => void }> = ({ close }) => {
       !(await deleteDialog(
         t(
           'refund_selected_confirm',
-          `Are you sure you want to refund ${selected.size} charge(s)? This cannot be undone.`
+          `Are you sure you want to refund ${selected.size} charge(s)? This cannot be undone.`,
+          { total: selected.size }
         ),
         t('yes_refund', 'Yes, refund'),
         t('confirm_refund', 'Confirm Refund'),
@@ -460,7 +461,7 @@ const ChargesModal: FC<{ close: () => void }> = ({ close }) => {
                         charge.refunded || charge.disputed
                           ? 'border-newTextColor/20 opacity-40'
                           : selected.has(charge.id)
-                          ? 'bg-forth border-forth'
+                          ? 'bg-btnPrimary border-btnPrimary text-btnPrimaryText'
                           : 'border-newTextColor/40'
                       }`}
                     >
@@ -540,7 +541,7 @@ const ChargesModal: FC<{ close: () => void }> = ({ close }) => {
       <div className="flex gap-[12px] justify-end">
         <Button
           onClick={handleApplyCoupon}
-          className="!bg-blue-700 rounded-[4px]"
+          className="!bg-blue-700 !text-white rounded-[4px]"
         >
           {t('apply_coupon', 'Apply Coupon')}
         </Button>
@@ -556,7 +557,7 @@ const ChargesModal: FC<{ close: () => void }> = ({ close }) => {
         <Button
           onClick={handleCancel}
           loading={cancelling}
-          className="!bg-red-700 rounded-[4px]"
+          className="!bg-red-700 !text-white rounded-[4px]"
         >
           {t('cancel_subscription', 'Cancel Subscription')}
         </Button>
@@ -1175,7 +1176,7 @@ const GrantCreditsModal: FC = () => {
             className={clsx(
               'cursor-pointer px-[14px] h-[36px] text-[13px] font-[500] rounded-[8px] transition-colors',
               tab === m
-                ? 'bg-[#612BD3] text-white'
+                ? 'bg-btnPrimary text-btnPrimaryText'
                 : 'bg-btnSimple text-customColor18 hover:bg-boxHover hover:text-textColor'
             )}
             onClick={() => setTab(m)}
@@ -1316,7 +1317,7 @@ const ViewStats = () => {
   }, []);
   return (
     <div
-      className="px-[10px] rounded-[4px] bg-purple-700 text-white cursor-pointer whitespace-nowrap"
+      className="px-[10px] rounded-[4px] bg-ai text-white cursor-pointer whitespace-nowrap"
       onClick={handleClick}
     >
       {t('view_stats', 'View Stats')}
@@ -1420,7 +1421,8 @@ const SwitchUser = () => {
       !(await deleteDialog(
         t(
           'switch_user_confirm',
-          `This will replace the current account's login with ${selected.email}. All data and the subscription stay with the account — only the login changes, and the new login gains its full access. Switch back to revert.`
+          `This will replace the current account's login with ${selected.email}. All data and the subscription stay with the account — only the login changes, and the new login gains its full access. Switch back to revert.`,
+          { email: selected.email, interpolation: { escapeValue: false } }
         ),
         t('yes_switch', 'Yes, switch'),
         t('switch_user_title', 'Switch User?'),
@@ -1568,7 +1570,7 @@ export const Impersonate = () => {
   }, [data]);
   return (
     <div>
-      <div className="bg-forth h-[52px] mobile:h-auto mobile:py-[8px] mobile:px-[8px] flex justify-center items-center border-input border rounded-[8px] text-white">
+      <div className="bg-btnPrimary h-[52px] mobile:h-auto mobile:py-[8px] mobile:px-[8px] flex justify-center items-center border-input border rounded-[8px] text-btnPrimaryText">
         <div
           className={`relative flex flex-col ${
             user?.impersonate ? 'w-full px-[20px] mobile:px-0' : 'w-[600px] mobile:w-full'

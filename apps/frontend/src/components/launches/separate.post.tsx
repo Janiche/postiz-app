@@ -16,8 +16,8 @@ export const SeparatePost: FC<{
   const notReversible = useCallback(async () => {
     if (
       await deleteDialog(
-        'Are you sure you want to separate all posts? This action is not reversible.',
-        'Yes'
+        t('separate_post_confirm', 'Are you sure you want to separate all posts? This action is not reversible.'),
+        t('yes', 'Yes')
       )
     ) {
       props.changeLoading(true);
@@ -38,7 +38,7 @@ export const SeparatePost: FC<{
   }, [len, posts]);
 
   return (
-    <Button className="!h-[30px] !text-sm !bg-red-800" onClick={notReversible}>
+    <Button className="!h-[30px] !text-sm !bg-red-800 !text-white" onClick={notReversible}>
       {t('separate_post', 'Separate post to multiple posts')}
     </Button>
   );

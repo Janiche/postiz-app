@@ -1,4 +1,7 @@
-import { PrismaRepository } from '@gitroom/nestjs-libraries/database/prisma/prisma.service';
+import {
+  PrismaRepository,
+  PrismaTransaction,
+} from '@gitroom/nestjs-libraries/database/prisma/prisma.service';
 import { Injectable } from '@nestjs/common';
 import { Post as PostBody } from '@gitroom/nestjs-libraries/dtos/posts/create.post.dto';
 import {
@@ -39,6 +42,8 @@ export class PostsRepository {
     private _tags: PrismaRepository<'tags'>,
     private _tagsPosts: PrismaRepository<'tagsPosts'>,
     private _errors: PrismaRepository<'errors'>,
+    private _postScores: PrismaRepository<'postScore'>,
+    private _transaction: PrismaTransaction,
     private _encryptionService: EncryptionService
   ) {}
 
@@ -1556,5 +1561,54 @@ export class PostsRepository {
         },
       },
     });
+  }
+
+  // The scores other tools gave a post, in the order each tool gave them
+  getScores(orgId: string, postId: string) {
+    return this._postScores.model.postScore.findMany({
+      where: { organizationId: orgId, postId },
+      select: { source: true, label: true, value: true, max: true, min: true },
+      orderBy: [{ source: 'asc' }, { position: 'asc' }],
+    });
+  }
+
+  // The scores of a tool replace the ones it gave the post before. False when
+  // the post is not one of the organization
+  async setScores(
+    orgId: string,
+    postId: string,
+    source: string,
+    scores: Array<{ label: string; value: number; max: number; min?: number }>
+  ) {
+    const post = await this._post.model.post.findFirst({
+      where: { id: postId, organizationId: orgId, deletedAt: null },
+      select: { id: true },
+    });
+    if (!post) {
+      return false;
+    }
+
+    // in one go: a failed write keeps the scores of before
+    await this._transaction.model.$transaction(async (tx) => {
+      await tx.postScore.deleteMany({
+        where: { organizationId: orgId, postId, source },
+      });
+      if (!scores.length) {
+        return;
+      }
+      await tx.postScore.createMany({
+        data: scores.map((score, position) => ({
+          organizationId: orgId,
+          postId,
+          source,
+          label: score.label,
+          value: score.value,
+          max: score.max,
+          min: score.min ?? null,
+          position,
+        })),
+      });
+    });
+    return true;
   }
 }

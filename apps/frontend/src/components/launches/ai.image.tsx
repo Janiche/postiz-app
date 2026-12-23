@@ -7,6 +7,7 @@ import { useT } from '@gitroom/react/translation/get.transation.service.client';
 import { useLaunchStore } from '@gitroom/frontend/components/new-launch/store';
 import { useModals } from '@gitroom/frontend/components/layout/new-modal';
 import { useToaster } from '@gitroom/react/toaster/toaster';
+import { TranslatedLabel } from '@gitroom/react/translation/translated-label';
 const list = [
   'Realistic',
   'Cartoon',
@@ -99,11 +100,11 @@ ${style}
               className={clsx(
                 'cursor-pointer rounded-[4px] px-[10px] h-[30px] flex items-center text-[12px] border',
                 style === p
-                  ? 'bg-[#612BD3] border-[#612BD3] text-white'
+                  ? 'bg-btnPrimary border-btnPrimary text-btnPrimaryText'
                   : 'bg-newColColor border-newBgLineColor'
               )}
             >
-              {p}
+              <TranslatedLabel label={p} />
             </div>
           ))}
         </div>
@@ -187,7 +188,7 @@ export const AiImage: FC<{
             </svg>
           </div>
           <div className="text-[10px] font-[600] iconBreak:hidden block">
-            {t('ai', 'AI')} Image
+            {t('ai_image_button', 'AI Image')}
           </div>
         </div>
       </div>

@@ -269,6 +269,10 @@ export class TumblrProvider extends SocialAbstract implements SocialProvider {
     };
   }
 
+  isConfigured() {
+    return !!process.env.TUMBLR_CLIENT_ID && !!process.env.TUMBLR_CLIENT_SECRET;
+  }
+
   async generateAuthUrl() {
     const state = makeSecureId(6);
     const redirectUri = this.redirectUri();

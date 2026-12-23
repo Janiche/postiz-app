@@ -125,6 +125,10 @@ export class InstagramStandaloneProvider
     };
   }
 
+  isConfigured() {
+    return !!process.env.INSTAGRAM_APP_ID && !!process.env.INSTAGRAM_APP_SECRET;
+  }
+
   async generateAuthUrl() {
     const state = makeSecureId(6);
     return {

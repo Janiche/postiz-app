@@ -42,7 +42,7 @@ type Inputs = {
   providerToken: string;
   provider: string;
 };
-export function Register() {
+export function Register({ showLogin }: { showLogin: boolean }) {
   const getQuery = useSearchParams();
   const fetch = useFetch();
   const [provider] = useState(getQuery?.get('provider')?.toUpperCase());
@@ -70,13 +70,17 @@ export function Register() {
     }
   }, [provider, code]);
   if (!code && !provider) {
-    return <RegisterAfter token="" provider="LOCAL" />;
+    return <RegisterAfter token="" provider="LOCAL" showLogin={showLogin} />;
   }
   if (!show) {
     return <LoadingComponent />;
   }
   return (
-    <RegisterAfter token={code} provider={provider?.toUpperCase() || 'LOCAL'} />
+    <RegisterAfter
+      token={code}
+      provider={provider?.toUpperCase() || 'LOCAL'}
+      showLogin={showLogin}
+    />
   );
 }
 function getHelpfulReasonForRegistrationFailure(httpCode: number) {
@@ -91,9 +95,11 @@ function getHelpfulReasonForRegistrationFailure(httpCode: number) {
 export function RegisterAfter({
   token,
   provider,
+  showLogin,
 }: {
   token: string;
   provider: string;
+  showLogin: boolean;
 }) {
   const t = useT();
   const {
@@ -169,12 +175,9 @@ export function RegisterAfter({
       <form className="flex-1 flex" onSubmit={form.handleSubmit(onSubmit)}>
         <div className="flex flex-col flex-1">
           <div>
-            <h1 className="text-[40px] font-[500] -tracking-[0.8px] text-start cursor-pointer">
-              {t('sign_up', 'Sign Up')}
+            <h1 className="text-[40px] leading-[44px] font-[700] text-start mb-[32px]">
+              {t('create_account', 'Create Account')}
             </h1>
-          </div>
-          <div className="text-[14px] mt-[32px] mb-[12px]">
-            {t('continue_with', 'Continue With')}
           </div>
           <div className="flex flex-col text-[14px]">
             {!isAfterProvider &&
@@ -193,13 +196,10 @@ export function RegisterAfter({
                 </div>
               ))}
             {!isAfterProvider && (
-              <div className="h-[20px] mb-[24px] mt-[24px] relative">
-                <div className="absolute w-full h-[1px] bg-fifth top-[50%] -translate-y-[50%]" />
-                <div
-                  className={`absolute z-[1] justify-center items-center w-full start-0 -top-[4px] flex`}
-                >
-                  <div className="px-[16px]">{t('or', 'or')}</div>
-                </div>
+              <div className="my-[24px] flex items-center gap-[16px] text-[13px] text-newTableText">
+                <div className="flex-1 h-[1px] bg-newBgLineColor" />
+                {t('or', 'or')}
+                <div className="flex-1 h-[1px] bg-newBgLineColor" />
               </div>
             )}
             <div className="flex flex-col gap-[12px]">
@@ -212,6 +212,7 @@ export function RegisterAfter({
                       {...form.register('email')}
                       type="email"
                       placeholder={t('email_address', 'Email Address')}
+                      className="!bg-transparent !h-[48px] !border-newSep focus-within:!border-newAccent transition-colors"
                     />
                     <Input
                       label="Password"
@@ -220,6 +221,7 @@ export function RegisterAfter({
                       autoComplete="off"
                       type="password"
                       placeholder={t('label_password', 'Password')}
+                      className="!bg-transparent !h-[48px] !border-newSep focus-within:!border-newAccent transition-colors"
                     />
                   </>
                 )}
@@ -230,9 +232,10 @@ export function RegisterAfter({
                   autoComplete="off"
                   type="text"
                   placeholder={t('label_company', 'Company')}
+                  className="!bg-transparent !h-[48px] !border-newSep focus-within:!border-newAccent transition-colors"
                 />
               </div>
-              <div className={clsx('text-[12px]')}>
+              <div className={clsx('text-[12px] text-newTableText')}>
                 {t(
                   'by_registering_you_agree_to_our',
                   'By registering you agree to our'
@@ -240,7 +243,7 @@ export function RegisterAfter({
                 &nbsp;
                 <a
                   href={`https://postiz.com/terms`}
-                  className="underline hover:font-bold"
+                  className="underline hover:text-newTextColor"
                   rel="nofollow"
                 >
                   {t('terms_of_service', 'Terms of Service')}
@@ -250,32 +253,34 @@ export function RegisterAfter({
                 <a
                   href={`https://postiz.com/privacy`}
                   rel="nofollow"
-                  className="underline hover:font-bold"
+                  className="underline hover:text-newTextColor"
                 >
                   {t('privacy_policy', 'Privacy Policy')}
                 </a>
                 &nbsp;
               </div>
-              <div className="text-center mt-6">
+              <div className="mt-[8px]">
                 <div className="w-full flex">
                   <Button
                     type="submit"
-                    className="flex-1 rounded-[10px] !h-[52px]"
+                    className="flex-1 !h-[48px] font-[700]"
                     loading={loading}
                   >
                     {t('create_account', 'Create Account')}
                   </Button>
                 </div>
-                <p className="mt-4 text-sm">
-                  {t('already_have_an_account', 'Already Have An Account?')}
-                  &nbsp;
-                  <Link
-                    href="/auth/login"
-                    className="underline  cursor-pointer"
-                  >
-                    {t('sign_in', 'Sign In')}
-                  </Link>
-                </p>
+                {showLogin && (
+                  <p className="mt-[24px] text-[14px] text-newTableText">
+                    {t('already_have_an_account', 'Already Have An Account?')}
+                    &nbsp;
+                    <Link
+                      href="/auth/login"
+                      className="text-newTextColor font-[700] border-b-2 border-newAccent"
+                    >
+                      {t('sign_in', 'Sign In')}
+                    </Link>
+                  </p>
+                )}
               </div>
             </div>
           </div>

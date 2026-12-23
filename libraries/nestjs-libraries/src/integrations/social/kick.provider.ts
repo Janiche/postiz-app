@@ -68,6 +68,10 @@ export class KickProvider extends SocialAbstract implements SocialProvider {
     };
   }
 
+  isConfigured() {
+    return !!process.env.KICK_CLIENT_ID && !!process.env.KICK_SECRET;
+  }
+
   async generateAuthUrl() {
     const state = makeSecureId(32);
     const { codeVerifier, codeChallenge } = this.generatePKCE();

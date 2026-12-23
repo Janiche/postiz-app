@@ -344,6 +344,10 @@ export class FacebookProvider extends SocialAbstract implements SocialProvider {
     };
   }
 
+  isConfigured() {
+    return !!process.env.FACEBOOK_APP_ID && !!process.env.FACEBOOK_APP_SECRET;
+  }
+
   async generateAuthUrl() {
     const state = makeSecureId(6);
     return {
